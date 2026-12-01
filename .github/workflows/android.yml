@@ -52,10 +52,16 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # v3 默认会装 legacy "tools" 包，Google 已从 SDK 仓库下架，
+          # cmdline-tools 16.0 解析不到该包会直接 exit 1（2026-09 起）。
+          # 只装 platform-tools；platform / build-tools / NDK 由下一步显式安装。
+          packages: platform-tools
 
       - name: Install Android platform / build-tools / NDK
         run: |
-          sdkmanager "$ANDROID_PLATFORM" "$ANDROID_BUILD_TOOLS" "ndk;$ANDROID_NDK_VERSION"
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          sdkmanager --install "$ANDROID_PLATFORM" "$ANDROID_BUILD_TOOLS" "ndk;$ANDROID_NDK_VERSION"
           echo "NDK_HOME=$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION" >> "$GITHUB_ENV"
 
