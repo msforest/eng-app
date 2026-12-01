@@ -49,13 +49,36 @@ push 到 `main` 会自动触发；也可以在 Actions 页面手动点 **Run wor
 
 构建流程：`ubuntu-latest` → 装 JDK17 + Android SDK(API 36) + NDK r27 + Rust 四个 Android target → `tauri android init` → `tauri android build --apk` → 上传 artifact。
 
-### 3. 下载与安装
+### 3. 发布到 GitHub Release（推荐给用户下载）
 
-构建完成后，进入 Actions 对应 run 页面 → 底部 **Artifacts** → 下载 `wordquest-android-apk`（zip）→ 解压得到 `.apk`。
+仓库首页右侧 **Releases** 入口只显示正式发布的包，不会显示 Actions artifact。把 APK 挂上去有两种方式：
+
+**方式 A：打 tag（推荐）**
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+`v*` tag 推送后，workflow 构建完会自动创建同名 Release 并把 APK 作为附件上传。用户打开仓库首页右侧 **Releases** 就能直接下载。
+
+**方式 B：手动触发时勾选**
+
+Actions 页面点 **Run workflow** → 勾选 **"把 APK 发布为 GitHub Release"** → 运行。会自动生成 `manual-<运行号>` 的 Release。
+
+> 普通 push / PR **不会**发版，避免 Releases 被测试构建刷屏。发版步骤需要 `contents: write` 权限（workflow 已配好）。
+
+### 4. 下载与安装
+
+**从 Releases 下载（最简单）**：仓库首页右侧 **Releases** → 点最新版本的 `app-universal-release-unsigned.apk` 直接下载。
+
+**从 Actions 下载**：进入对应 run 页面 → 底部 **Artifacts** → 下载 `wordquest-android-apk`（zip）→ 解压得到 `.apk`。
+
+Tauri 默认产出 universal 通用包（含全部架构），文件名 `app-universal-release-unsigned.apk`，直接装即可。
 
 手机安装：
 - 用数据线把 apk 传到手机，点击安装；
-- 或 `adb install app-arm64-v8a-release.apk`（推荐 arm64-v8a，覆盖绝大多数现代安卓机）。
+- 或 `adb install app-universal-release-unsigned.apk`。
 
 首次安装会提示"允许安装未知来源应用"，在设置里放行即可。
 
