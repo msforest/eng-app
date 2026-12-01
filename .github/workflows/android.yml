@@ -11,9 +11,15 @@ on:
   pull_request:
     branches: [main, master]
   workflow_dispatch:
+    inputs:
+      create_release:
+        description: '把 APK 发布为 GitHub Release（不打 tag 也能用）'
+        type: boolean
+        default: false
 
+# 创建 Release 需要写权限；其余步骤只读也不会被滥用
 permissions:
-  contents: read
+  contents: write
 
 # 同一分支多次推送时取消旧的进行中任务，节省额度
 concurrency:
@@ -109,3 +115,28 @@ jobs:
           path: src-tauri/gen/android/app/build/outputs/apk/**/*.apk
           if-no-files-found: error
           retention-days: 30
+
+      # 只在打 v* tag 或手动勾选 create_release 时发布到 Release 页面，
+      # 普通 push / PR 不会发版，避免 Releases 列表被测试构建刷屏。
+      - name: Publish GitHub Release with APKs
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.create_release
+        uses: softprops/action-gh-release@v2
+        with:
+          # 打 tag 时直接用 tag 名；手动触发则生成唯一 tag，避免重复发布覆盖
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v0.1.0-manual-{0}', github.run_number) }}
+          name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('手动构建 #{0}', github.run_number) }}
+          body: |
+            ## 英语单词闯关 · Android
+
+            由 GitHub Actions 自动构建发布，APK 未签名，可侧载安装。
+
+            - **推荐下载**：`app-arm64-v8a-release.apk`（覆盖绝大多数现代安卓机）
+            - 其他架构：armeabi-v7a / x86 / x86_64
+            - 首次安装需在设置里放行「未知来源」
+
+            历史构建可在 Actions 页面下载 artifact。
+          generate_release_notes: true
+          files: src-tauri/gen/android/app/build/outputs/apk/**/*.apk
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
