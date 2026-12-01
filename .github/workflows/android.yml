@@ -118,13 +118,14 @@ jobs:
 
       # 只在打 v* tag 或手动勾选 create_release 时发布到 Release 页面，
       # 普通 push / PR 不会发版，避免 Releases 列表被测试构建刷屏。
-      - name: Publish GitHub Release with APKs
-        if: startsWith(github.ref, 'refs/tags/v') || inputs.create_release
+      # 拆成两个步骤以避开复杂内联表达式（GitHub 表达式解析器对含中文/# 的
+      # format 字符串会报 "expression is not closed"）。
+      - name: Publish Release from tag
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          # 打 tag 时直接用 tag 名；手动触发则生成唯一 tag，避免重复发布覆盖
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v0.1.0-manual-{0}', github.run_number) }}
-          name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('手动构建 #{0}', github.run_number) }}
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
           body: |
             ## 英语单词闯关 · Android
 
@@ -136,6 +137,21 @@ jobs:
 
             历史构建可在 Actions 页面下载 artifact。
           generate_release_notes: true
+          files: src-tauri/gen/android/app/build/outputs/apk/**/*.apk
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish Release from manual dispatch
+        if: inputs.create_release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: manual-${{ github.run_number }}
+          name: manual-${{ github.run_number }}
+          body: |
+            ## 英语单词闯关 · Android
+
+            手动触发构建，APK 未签名，可侧载安装。推荐 `app-arm64-v8a-release.apk`。
           files: src-tauri/gen/android/app/build/outputs/apk/**/*.apk
           fail_on_unmatched_files: true
         env:
