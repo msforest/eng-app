@@ -29,6 +29,7 @@ concurrency:
 env:
   ANDROID_PLATFORM: 'platforms;android-36'
   ANDROID_BUILD_TOOLS: 'build-tools;36.0.0'
+  SIGNED_APK: signed/wordquest.apk
   # Tauri v2 主线支持 NDK r27（LTS）；r23 会出现 unknown target 链接错误
   ANDROID_NDK_VERSION: '27.3.13750724'
   RUST_TARGETS: 'aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android'
@@ -107,12 +108,81 @@ jobs:
             exit 1
           fi
 
+      # 签名密钥持久化到 Actions Cache：首次构建自动生成，后续复用同一密钥，
+      # 保证用户后续版本能覆盖安装（签名不一致会装不上）。
+      # 如需正式密钥，可在仓库 Secrets 配置 KEYSTORE_BASE64 / KEYSTORE_PASSWORD /
+      # KEY_ALIAS / KEY_PASSWORD，下面的步骤会优先使用。
+      - name: Cache signing keystore
+        id: keystore-cache
+        uses: actions/cache@v4
+        with:
+          path: signing
+          key: wordquest-signing-keystore-v1
+
+      - name: Prepare signing keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -e
+          mkdir -p signing
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "Using keystore from repository secrets"
+            echo "$KEYSTORE_BASE64" | base64 -d > signing/release.jks
+            echo "KS_PASS=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "KEY_PASS=${KEY_PASSWORD:-$KEYSTORE_PASSWORD}" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=${KEY_ALIAS:-wordquest}" >> "$GITHUB_ENV"
+          elif [ -f signing/release.jks ]; then
+            echo "Restored keystore from Actions cache"
+            echo "KS_PASS=$(cat signing/ks-pass)" >> "$GITHUB_ENV"
+            echo "KEY_PASS=$(cat signing/ks-pass)" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=$(cat signing/key-alias)" >> "$GITHUB_ENV"
+          else
+            echo "No keystore found; generating a self-signed one (valid 10000 days)"
+            keytool -genkeypair -v -keystore signing/release.jks \
+              -alias wordquest -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass wordquest2026 -keypass wordquest2026 \
+              -dname "CN=Word Quest, OU=Personal, O=Word Quest, L=Beijing, ST=Beijing, C=CN" \
+              -noprompt
+            printf '%s' 'wordquest2026' > signing/ks-pass
+            printf '%s' 'wordquest' > signing/key-alias
+            echo "KS_PASS=wordquest2026" >> "$GITHUB_ENV"
+            echo "KEY_PASS=wordquest2026" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=wordquest" >> "$GITHUB_ENV"
+          fi
+          test -s signing/release.jks
+
+      - name: Zipalign and sign APK
+        run: |
+          set -e
+          BT="$ANDROID_HOME/build-tools/36.0.0"
+          UNSIGNED=$(find src-tauri/gen/android/app/build/outputs/apk -name '*-unsigned.apk' | head -n 1)
+          if [ -z "$UNSIGNED" ]; then
+            echo "::error::Unsigned APK not found"
+            exit 1
+          fi
+          echo "Signing: $UNSIGNED"
+          mkdir -p signed
+          # 顺序至关重要：先 zipalign 再 apksigner，反过来会破坏签名
+          "$BT/zipalign" -P 16 -f 4 "$UNSIGNED" signed/aligned.apk
+          "$BT/apksigner" sign \
+            --ks signing/release.jks \
+            --ks-pass "pass:$KS_PASS" \
+            --key-pass "pass:$KEY_PASS" \
+            --ks-key-alias "$KEY_ALIAS" \
+            --out "$SIGNED_APK" \
+            signed/aligned.apk
+          echo "=== verify signature ==="
+          "$BT/apksigner" verify --verbose --print-certs "$SIGNED_APK"
+          ls -lh "$SIGNED_APK"
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: wordquest-android-apk
-          # 上传所有架构 APK + universal 合包（若生成）
-          path: src-tauri/gen/android/app/build/outputs/apk/**/*.apk
+          path: ${{ env.SIGNED_APK }}
           if-no-files-found: error
           retention-days: 30
 
@@ -129,15 +199,15 @@ jobs:
           body: |
             ## 英语单词闯关 · Android
 
-            由 GitHub Actions 自动构建发布，APK 未签名，可侧载安装。
+            由 GitHub Actions 自动构建并签名，可直接安装。
 
-            - **下载**：`app-universal-release-unsigned.apk`（通用包，含全部架构，直接装即可）
-            - Tauri 默认产出通用包；各架构单独包可在 Actions artifact 里找
+            - **下载**：`wordquest.apk`（通用包，含全部架构，已签名）
+            - 若提示「应用未签名」，请确认下载的是本 Release 附件而非 Actions artifact 里的原始包
             - 首次安装需在设置里放行「未知来源」
 
             历史构建可在 Actions 页面下载 artifact。
           generate_release_notes: true
-          files: src-tauri/gen/android/app/build/outputs/apk/**/*.apk
+          files: ${{ env.SIGNED_APK }}
           fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -151,8 +221,8 @@ jobs:
           body: |
             ## 英语单词闯关 · Android
 
-            手动触发构建，APK 未签名，可侧载安装。下载 `app-universal-release-unsigned.apk` 即可。
-          files: src-tauri/gen/android/app/build/outputs/apk/**/*.apk
+            手动触发构建，APK 已签名可直接安装。下载 `wordquest.apk` 即可。
+          files: ${{ env.SIGNED_APK }}
           fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
