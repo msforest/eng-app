@@ -1,0 +1,19 @@
+[package]
+name = "word-quest-android"
+version = "0.1.0"
+description = "英语单词闯关 - Tauri v2 Android App"
+authors = ["WorkBuddy"]
+edition = "2021"
+
+[lib]
+name = "word_quest_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "default",
+  "description": "WordQuest mobile capability - core defaults only, no filesystem or shell access",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

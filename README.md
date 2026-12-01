@@ -1,0 +1,83 @@
+# 英语单词闯关 · Android 版（Tauri v2）
+
+由微信小程序 `home-organizer` 的「英语单词闯关」模块移植而来。纯本地运行：100 个单词、10 个关卡、44 张图片、46 段甜女声语音，数据全部存本机，不联网、不上传。
+
+## 目录结构
+
+```
+word-quest-android/
+├── src/
+│   ├── data/words.ts        # 100 单词 + 10 关卡 + 洗牌出题
+│   ├── lib/storage.ts       # 进度持久化（key: wordQuestProgressV1）
+│   ├── lib/audio.ts         # 音频队列 + 移动端首次手势解锁
+│   ├── components/          # Home / Quiz / Result 三页面
+│   └── styles.css           # 从原 WXSS 移植的响应式样式
+├── public/assets/           # 图片（png/svg）+ 语音（mp3）
+├── src-tauri/               # Rust 壳 + tauri.conf.json + 图标
+└── .github/workflows/android.yml   # 云构建 workflow
+```
+
+## 本地开发（可选，需要 Node.js）
+
+```bash
+npm install
+npm run dev        # 浏览器预览，端口 1420
+npm run typecheck  # TS 类型检查
+npm run build      # 前端产物 dist/
+```
+
+本地**不需要** Android SDK / JDK / Rust——那些只在云端构建时用到。
+
+## 通过 GitHub Actions 构建 APK（主要方式）
+
+### 1. 推送到 GitHub
+
+在本目录执行（仓库需要你先在 GitHub 网页端创建，或直接 `gh repo create`）：
+
+```bash
+git init
+git add .
+git commit -m "feat: word quest android app via tauri v2"
+git branch -M main
+git remote add origin https://github.com/<你的用户名>/<仓库名>.git
+git push -u origin main
+```
+
+### 2. 触发构建
+
+push 到 `main` 会自动触发；也可以在 Actions 页面手动点 **Run workflow**。
+
+构建流程：`ubuntu-latest` → 装 JDK17 + Android SDK(API 36) + NDK r27 + Rust 四个 Android target → `tauri android init` → `tauri android build --apk` → 上传 artifact。
+
+### 3. 下载与安装
+
+构建完成后，进入 Actions 对应 run 页面 → 底部 **Artifacts** → 下载 `wordquest-android-apk`（zip）→ 解压得到 `.apk`。
+
+手机安装：
+- 用数据线把 apk 传到手机，点击安装；
+- 或 `adb install app-arm64-v8a-release.apk`（推荐 arm64-v8a，覆盖绝大多数现代安卓机）。
+
+首次安装会提示"允许安装未知来源应用"，在设置里放行即可。
+
+### 免费额度说明
+
+公开仓库 Actions **完全免费不限时长**；私有仓库 Free 计划每月 2000 分钟，本 workflow 只跑 Linux runner（1x 倍率），单次构建通常 8–15 分钟，一个月构建几十次都用不完。artifact 保留 30 天，注意 `retention-days` 别设太长（存储按 GB·小时计费）。
+
+## 已知限制
+
+1. **APK 未签名**：产出的是 debug/未签名包，可侧载安装，但**不能上架 Google Play**。如需正式签名，在 GitHub 仓库 Settings → Secrets 里加 `ANDROID_KEYSTORE_B64` 等，并在 workflow 里加 Gradle 签名步骤（可再找我补）。
+2. **iOS 不在本次范围**：当前只有 Android workflow。iOS 需 `macos-latest` + Apple 开发者账号签名，可后续按需添加。
+3. **语音自动播放**：已做首次触摸解锁；极个别定制 WebView 若仍拦自动播放，点一下题面「🔊 点我重听」即可。
+4. **图片/语音为本地资源**：全部打包进 apk，运行时不联网；总计约 1.7 MB。
+
+## 与原小程序的差异
+
+| 项 | 小程序 | Android 版 |
+|---|---|---|
+| 存储 | wx.getStorageSync | localStorage（key 相同） |
+| 语音 | InnerAudioContext | HTMLAudioElement + 手势解锁 |
+| 振动 | wx.vibrateShort | navigator.vibrate |
+| 导航 | wx.navigateTo | React 状态机（home/quiz/result） |
+| 视觉 | WXSS rpx | 响应式 CSS（clamp + vw） |
+
+题库、关卡、解锁规则、星级判定、出题洗牌逻辑与原版 **1:1 一致**。
