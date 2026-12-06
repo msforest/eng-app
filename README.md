@@ -1,13 +1,15 @@
 # 英语单词闯关 · Android 版（Tauri v2）
 
-由微信小程序 `home-organizer` 的「英语单词闯关」模块移植而来。纯本地运行：100 个单词、10 个关卡、44 张图片、46 段甜女声语音，数据全部存本机，不联网、不上传。
+由微信小程序 `home-organizer` 的「英语单词闯关」模块移植而来。纯本地运行：130 个单词、11 个关卡（动物入门/进阶已合并为「动物大集合」），图片与语音全部本地打包，数据存本机；仅「检查更新」会访问 GitHub Releases（走国内加速镜像）。
+
+> 接手前先读 **`HANDOFF.md`**——那里记录了当前版本状态、发版流程与所有踩过的坑。
 
 ## 目录结构
 
 ```
 word-quest-android/
 ├── src/
-│   ├── data/words.ts        # 100 单词 + 10 关卡 + 洗牌出题
+│   ├── data/words.ts        # 130 单词 + 11 关卡 + 洗牌出题（每题 4 选项）
 │   ├── lib/storage.ts       # 进度持久化（key: wordQuestProgressV1）
 │   ├── lib/audio.ts         # 音频队列 + 移动端首次手势解锁
 │   ├── components/          # Home / Quiz / Result 三页面
@@ -88,10 +90,11 @@ Actions 页面点 **Run workflow** → 勾选 **"把 APK 发布为 GitHub Releas
 
 ## 已知限制
 
-1. **APK 未签名**：产出的是 debug/未签名包，可侧载安装，但**不能上架 Google Play**。如需正式签名，在 GitHub 仓库 Settings → Secrets 里加 `ANDROID_KEYSTORE_B64` 等，并在 workflow 里加 Gradle 签名步骤（可再找我补）。
+1. **APK 已自动签名**：CI 生成自签名 keystore 并缓存到 Actions Cache（可用 Secrets `KEYSTORE_BASE64` 等覆盖），可直接侧载安装；正式签名/上架 Google Play 需换正式密钥。
 2. **iOS 不在本次范围**：当前只有 Android workflow。iOS 需 `macos-latest` + Apple 开发者账号签名，可后续按需添加。
 3. **语音自动播放**：已做首次触摸解锁；极个别定制 WebView 若仍拦自动播放，点一下题面「🔊 点我重听」即可。
-4. **图片/语音为本地资源**：全部打包进 apk，运行时不联网；总计约 1.7 MB。
+4. **图片/语音为本地资源**：全部打包进 apk，运行时不联网。
+5. **关卡无解锁依赖**：App 版所有关卡可直接进入（小程序原版是顺序解锁）；每题 4 个选项（小程序为 3 个）。
 
 ## 与原小程序的差异
 
