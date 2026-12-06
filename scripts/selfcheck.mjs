@@ -64,8 +64,8 @@ ok('workflow 关键步骤齐全');
 // 5b. arm64 单架构构建约束：不能回退成 universal 通用包
 if (!wf.includes('--target aarch64')) bad('构建命令未指定 --target aarch64');
 if (!/RUST_TARGETS:\s*'aarch64-linux-android'/.test(wf)) bad('Rust target 未限定为 aarch64-linux-android');
-if (!wf.includes('apk/arm64')) bad('签名/校验步骤未指向 apk/arm64 产物目录');
-if (wf.includes('app-universal-release')) bad('仍有引用 universal 通用包的文件名');
+if (!wf.includes('lib/arm64-v8a/')) bad('校验步骤未检查 APK 内的 arm64-v8a 原生库');
+if (!wf.includes('armeabi-v7a')) bad('校验步骤未排除 32 位架构');
 ok('arm64 单架构构建约束齐全');
 
 // 6. 前端入口与三页面

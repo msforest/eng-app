@@ -101,21 +101,32 @@ jobs:
         # 不再生成 universal 通用包
         run: npm run tauri android build -- --apk --target aarch64
 
-      - name: Verify arm64 APK produced
+      - name: Verify arm64-only APK produced
         run: |
           echo "=== APK files ==="
           find src-tauri/gen/android -type f -name '*.apk' -print
-          ARM64=$(find src-tauri/gen/android/app/build/outputs/apk/arm64 -type f -name '*-unsigned.apk' 2>/dev/null | head -n 1)
-          if [ -z "$ARM64" ]; then
-            echo "::error::arm64 APK not found under apk/arm64/"
+          # Tauri v2 的 --target aarch64 只编译 arm64 原生库（jniLibs 里只有 arm64-v8a），
+          # 但 APK 输出目录名固定叫 apk/universal/（历史命名，不代表真含多架构）。
+          # 因此以 APK 内部的 .so 架构为准来校验，而不是看目录名。
+          APK=$(find src-tauri/gen/android/app/build/outputs/apk -name '*-unsigned.apk' | head -n 1)
+          if [ -z "$APK" ]; then
+            echo "::error::Unsigned APK not found"
             exit 1
           fi
-          echo "arm64 APK: $ARM64"
-          # 确保没有意外产出通用包
-          if find src-tauri/gen/android/app/build/outputs/apk -type f -name '*universal*.apk' | grep -q .; then
-            echo "::error::Unexpected universal APK produced"
+          echo "APK: $APK"
+          echo "=== native libs inside APK ==="
+          unzip -l "$APK" | grep -oE 'lib/[^/]+/[^ ]+\.so' | sort -u
+          if ! unzip -l "$APK" | grep -q 'lib/arm64-v8a/'; then
+            echo "::error::arm64-v8a native lib missing"
             exit 1
           fi
+          for ABI in armeabi-v7a x86 x86_64; do
+            if unzip -l "$APK" | grep -q "lib/$ABI/"; then
+              echo "::error::Unexpected $ABI lib in APK (should be arm64-only)"
+              exit 1
+            fi
+          done
+          echo "OK: APK contains arm64-v8a libs only"
 
       # 签名密钥持久化到 Actions Cache：首次构建自动生成，后续复用同一密钥，
       # 保证用户后续版本能覆盖安装（签名不一致会装不上）。
@@ -167,9 +178,9 @@ jobs:
         run: |
           set -e
           BT="$ANDROID_HOME/build-tools/36.0.0"
-          UNSIGNED=$(find src-tauri/gen/android/app/build/outputs/apk/arm64 -name '*-unsigned.apk' | head -n 1)
+          UNSIGNED=$(find src-tauri/gen/android/app/build/outputs/apk -name '*-unsigned.apk' | head -n 1)
           if [ -z "$UNSIGNED" ]; then
-            echo "::error::arm64 unsigned APK not found"
+            echo "::error::Unsigned APK not found"
             exit 1
           fi
           echo "Signing: $UNSIGNED"
