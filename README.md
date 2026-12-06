@@ -56,8 +56,8 @@ push 到 `main` 会自动触发；也可以在 Actions 页面手动点 **Run wor
 **方式 A：打 tag（推荐）**
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.1.1
+git push origin v0.1.1
 ```
 
 `v*` tag 推送后，workflow 构建完会自动创建同名 Release 并把 APK 作为附件上传。用户打开仓库首页右侧 **Releases** 就能直接下载。
@@ -70,15 +70,15 @@ Actions 页面点 **Run workflow** → 勾选 **"把 APK 发布为 GitHub Releas
 
 ### 4. 下载与安装
 
-**从 Releases 下载（最简单）**：仓库首页右侧 **Releases** → 点最新版本的 `app-universal-release-unsigned.apk` 直接下载。
+**从 Releases 下载（最简单）**：仓库首页右侧 **Releases** → 点最新版本的 `wordquest-arm64.apk` 直接下载。
 
 **从 Actions 下载**：进入对应 run 页面 → 底部 **Artifacts** → 下载 `wordquest-android-apk`（zip）→ 解压得到 `.apk`。
 
-Tauri 默认产出 universal 通用包（含全部架构），文件名 `app-universal-release-unsigned.apk`，直接装即可。
+本工程只构建 **arm64-v8a（64 位）单架构**包：构建命令带 `--target aarch64`，Rust 只编译 `aarch64-linux-android`，不产出 universal 通用包。优点是体积更小；前提是手机为 64 位系统（绝大多数现代机型都支持），32 位设备与 x86 模拟器不支持。
 
 手机安装：
 - 用数据线把 apk 传到手机，点击安装；
-- 或 `adb install app-universal-release-unsigned.apk`。
+- 或 `adb install wordquest-arm64.apk`。
 
 首次安装会提示"允许安装未知来源应用"，在设置里放行即可。
 

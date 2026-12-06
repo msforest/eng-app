@@ -29,10 +29,11 @@ concurrency:
 env:
   ANDROID_PLATFORM: 'platforms;android-36'
   ANDROID_BUILD_TOOLS: 'build-tools;36.0.0'
-  SIGNED_APK: signed/wordquest.apk
+  SIGNED_APK: signed/wordquest-arm64.apk
   # Tauri v2 主线支持 NDK r27（LTS）；r23 会出现 unknown target 链接错误
   ANDROID_NDK_VERSION: '27.3.13750724'
-  RUST_TARGETS: 'aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android'
+  # 只构建 64 位 arm64-v8a，省略 32 位与其他架构以缩短构建时间
+  RUST_TARGETS: 'aarch64-linux-android'
 
 jobs:
   build:
@@ -95,16 +96,24 @@ jobs:
       - name: Init Tauri Android project (idempotent)
         run: npm run tauri android init
 
-      - name: Build release APK
-        run: npm run tauri android build -- --apk
+      - name: Build release APK (arm64 only)
+        # --target aarch64 让 Tauri 只编译 arm64-v8a，产物在 apk/arm64/ 下，
+        # 不再生成 universal 通用包
+        run: npm run tauri android build -- --apk --target aarch64
 
-      - name: Verify APK produced
+      - name: Verify arm64 APK produced
         run: |
           echo "=== APK files ==="
           find src-tauri/gen/android -type f -name '*.apk' -print
-          COUNT=$(find src-tauri/gen/android -type f -name '*.apk' | wc -l)
-          if [ "$COUNT" -eq 0 ]; then
-            echo "::error::No APK produced"
+          ARM64=$(find src-tauri/gen/android/app/build/outputs/apk/arm64 -type f -name '*-unsigned.apk' 2>/dev/null | head -n 1)
+          if [ -z "$ARM64" ]; then
+            echo "::error::arm64 APK not found under apk/arm64/"
+            exit 1
+          fi
+          echo "arm64 APK: $ARM64"
+          # 确保没有意外产出通用包
+          if find src-tauri/gen/android/app/build/outputs/apk -type f -name '*universal*.apk' | grep -q .; then
+            echo "::error::Unexpected universal APK produced"
             exit 1
           fi
 
@@ -158,9 +167,9 @@ jobs:
         run: |
           set -e
           BT="$ANDROID_HOME/build-tools/36.0.0"
-          UNSIGNED=$(find src-tauri/gen/android/app/build/outputs/apk -name '*-unsigned.apk' | head -n 1)
+          UNSIGNED=$(find src-tauri/gen/android/app/build/outputs/apk/arm64 -name '*-unsigned.apk' | head -n 1)
           if [ -z "$UNSIGNED" ]; then
-            echo "::error::Unsigned APK not found"
+            echo "::error::arm64 unsigned APK not found"
             exit 1
           fi
           echo "Signing: $UNSIGNED"
@@ -201,7 +210,9 @@ jobs:
 
             由 GitHub Actions 自动构建并签名，可直接安装。
 
-            - **下载**：`wordquest.apk`（通用包，含全部架构，已签名）
+            - **下载**：`wordquest-arm64.apk`（仅 arm64-v8a 64 位架构，已签名）
+            - 仅支持 64 位安卓手机（绝大多数现代机型），不支持 32 位设备与 x86 模拟器
+            - 体积更小，因为不再打包其他架构的原生库
             - 若提示「应用未签名」，请确认下载的是本 Release 附件而非 Actions artifact 里的原始包
             - 首次安装需在设置里放行「未知来源」
 
@@ -221,7 +232,7 @@ jobs:
           body: |
             ## 英语单词闯关 · Android
 
-            手动触发构建，APK 已签名可直接安装。下载 `wordquest.apk` 即可。
+            手动触发构建，仅 arm64-v8a 64 位架构，APK 已签名可直接安装。下载 `wordquest-arm64.apk` 即可。
           files: ${{ env.SIGNED_APK }}
           fail_on_unmatched_files: true
         env:

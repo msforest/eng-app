@@ -61,6 +61,13 @@ for (const needle of ['tauri android init', 'tauri android build -- --apk', 'NDK
 if (!wf.includes('ANDROID_NDK_VERSION')) bad('workflow 未固定 NDK 版本');
 ok('workflow 关键步骤齐全');
 
+// 5b. arm64 单架构构建约束：不能回退成 universal 通用包
+if (!wf.includes('--target aarch64')) bad('构建命令未指定 --target aarch64');
+if (!/RUST_TARGETS:\s*'aarch64-linux-android'/.test(wf)) bad('Rust target 未限定为 aarch64-linux-android');
+if (!wf.includes('apk/arm64')) bad('签名/校验步骤未指向 apk/arm64 产物目录');
+if (wf.includes('app-universal-release')) bad('仍有引用 universal 通用包的文件名');
+ok('arm64 单架构构建约束齐全');
+
 // 6. 前端入口与三页面
 for (const f of ['src/App.tsx', 'src/main.tsx', 'src/components/Home.tsx', 'src/components/Quiz.tsx', 'src/components/Result.tsx', 'src/styles.css']) {
   if (!existsSync(join(ROOT, f))) bad(`缺少前端文件: ${f}`);
