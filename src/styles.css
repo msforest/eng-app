@@ -13,9 +13,11 @@
   --border: #e9ecf1;
   --card: #ffffff;
   --bg: #f5f7fa;
-  /* Android edge-to-edge / 刘海屏安全区：viewport-fit=cover 下由 WebView 提供 */
+  /* Android edge-to-edge / 刘海屏安全区：viewport-fit=cover 下由 WebView 提供。
+   * 部分 Android WebView 的 env() 恒为 0，故用 32px 兜底，保证内容不被状态栏/挖孔遮挡。 */
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --top-guard: max(var(--safe-top), 32px);
   font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
@@ -29,7 +31,7 @@ html { padding: 0; }
 
 body {
   /* 内容整体下移，避开状态栏 / 刘海 / 手势条 */
-  padding-top: var(--safe-top);
+  padding-top: var(--top-guard);
   padding-bottom: var(--safe-bottom);
   background: var(--bg);
   /* 移动端禁止双指缩放与橡皮筋，贴近原生 App 手感 */
@@ -44,7 +46,7 @@ body::before {
   top: 0;
   left: 0;
   right: 0;
-  height: var(--safe-top);
+  height: var(--top-guard);
   background: var(--blue);
   z-index: 9999;
   pointer-events: none;
@@ -55,8 +57,8 @@ button { font-family: inherit; cursor: pointer; border: none; }
 .page {
   box-sizing: border-box;
   max-width: 560px;
-  min-height: calc(100vh - var(--safe-top) - var(--safe-bottom));
-  min-height: calc(100dvh - var(--safe-top) - var(--safe-bottom));
+  min-height: calc(100vh - var(--top-guard) - var(--safe-bottom));
+  min-height: calc(100dvh - var(--top-guard) - var(--safe-bottom));
   margin: 0 auto;
   padding: clamp(16px, 5.3vw, 40px) clamp(16px, 4.3vw, 32px) clamp(40px, 9.6vw, 72px);
 }
@@ -248,9 +250,10 @@ button { font-family: inherit; cursor: pointer; border: none; }
 }
 .prompt-hint { margin-top: 9px; color: #b0b6bf; font-size: clamp(10px, 2.8vw, 14px); }
 
-.options { display: flex; margin-top: 18px; gap: 10px; }
+/* 4 个选项用 2×2 网格，手机上每张图都有足够点击面积 */
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; gap: 10px; }
 .option {
-  flex: 1;
+  width: 100%;
   min-width: 0;
   box-sizing: border-box;
   border: 2px solid transparent;

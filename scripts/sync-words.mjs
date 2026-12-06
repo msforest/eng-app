@@ -14,7 +14,17 @@ if (!src) {
 }
 const data = require(resolve(src));
 const words = Object.values(data.WORDS);
-const levels = data.LEVELS;
+// App 定制：合并「动物入门」与「动物进阶」为一个 20 词关卡，
+// 关卡之间不再有依赖关系；重新同步小程序词库时保留此定制。
+const levels = data.LEVELS.map((l) => ({ ...l, keys: [...l.keys] }));
+const animalBasic = levels.find((l) => l.id === 'animal-1');
+const animalAdvancedIndex = levels.findIndex((l) => l.id === 'animal-2');
+if (animalBasic && animalAdvancedIndex >= 0) {
+  const advanced = levels[animalAdvancedIndex];
+  animalBasic.keys = [...animalBasic.keys, ...advanced.keys];
+  animalBasic.name = '动物大集合';
+  levels.splice(animalAdvancedIndex, 1);
+}
 const j = JSON.stringify;
 
 const wordLines = words
@@ -100,11 +110,11 @@ export function shuffle<T>(list: T[]): T[] {
   return result;
 }
 
-// 出题：每关 10 题（数字关 20 题），每题 1 个正确答案 + 2 个干扰项，顺序打乱
+// 出题：每题 1 个正确答案 + 3 个干扰项（共 4 个选项），顺序打乱
 export function buildQuestions(level: Level): Question[] {
   const pool = level.keys.map((key) => WORDS[key]).filter((item): item is Word => Boolean(item));
   return shuffle(pool).map((answer) => {
-    const distractors = shuffle(pool.filter((item) => item.key !== answer.key)).slice(0, 2);
+    const distractors = shuffle(pool.filter((item) => item.key !== answer.key)).slice(0, 3);
     const options = shuffle([answer].concat(distractors));
     let correctIndex = 0;
     for (let i = 0; i < options.length; i += 1) {

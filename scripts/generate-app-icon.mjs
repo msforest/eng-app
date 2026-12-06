@@ -98,17 +98,22 @@ const A_STROKES = [
   [-1, -19, 12, 19],   // 右腿
   [-7, 3, 5, 3],       // 横杠
 ];
-const A_STROKE_W = 2.8;  // 半宽
+const A_STROKE_W = 2.6;  // 半宽
 
-// 星星：右上角
-const STAR = starPoints(17, -17, 9, 3.9);
+// 星星：右上角（略向内收，给四周留白）
+const STAR = starPoints(15, -15, 7.5, 3.3);
+
+// 图标主体占画布比例：四周保留 10% 透明留白，
+// 生成 Android 自适应图标时该留白会显示为主题底色（白色）边框。
+const INNER_RATIO = 0.8;
 
 // ---------- 渲染 ----------
 function renderIcon(size) {
   const rgba = Buffer.alloc(size * size * 4);
-  const s = size / 64;       // 设计基准 64
   const half = size / 2;
-  const corner = 14 * s;
+  const halfInner = half * INNER_RATIO;   // 主体半径（四周留白）
+  const s = halfInner / 32;              // 设计基准 64 → 主体内 32 单位半径
+  const corner = 11 * s;
   const ss = 3;              // 3x3 超采样
 
   for (let y = 0; y < size; y += 1) {
@@ -121,7 +126,7 @@ function renderIcon(size) {
           const cx = px - half;
           const cy = py - half;
 
-          if (sdRoundRect(cx, cy, half, half, corner) > 0) continue;
+          if (sdRoundRect(cx, cy, halfInner, halfInner, corner) > 0) continue;
 
           // 设计坐标（中心为原点）
           const dx = cx / s;
@@ -136,7 +141,7 @@ function renderIcon(size) {
           } else if (pointInPolygon(dx, dy, STAR)) {
             col = GOLD;
           } else {
-            const t = Math.min(1, Math.max(0, (cy + half) / size));
+            const t = Math.min(1, Math.max(0, (cy + halfInner) / (2 * halfInner)));
             col = [
               Math.round(BLUE_TOP[0] + (BLUE_BOTTOM[0] - BLUE_TOP[0]) * t),
               Math.round(BLUE_TOP[1] + (BLUE_BOTTOM[1] - BLUE_TOP[1]) * t),

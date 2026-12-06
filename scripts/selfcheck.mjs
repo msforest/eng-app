@@ -47,13 +47,16 @@ const missingFixed = fixedAudio.filter((n) => !actualAudio.has(n));
 if (missingFixed.length) bad(`固定语音缺失: ${missingFixed.join(', ')}`);
 else ok('提示/答对/答错语音齐全');
 
-// 4. 12 个关卡、130 个单词（原小程序 12-02 更新后）
+// 4. 11 个关卡（动物入门/进阶合并）、130 个单词
 const levelCount = (wordsSrc.match(/^\s{4}id: "/gm) || []).length;
-if (levelCount !== 12) bad(`关卡数应为 12，实测 ${levelCount}`);
-else ok('关卡数 = 12');
+if (levelCount !== 11) bad(`关卡数应为 11，实测 ${levelCount}`);
+else ok('关卡数 = 11（动物关卡已合并）');
 const keyCount = (wordsSrc.match(/^\s{4}keys: \[/gm) || []).length;
-if (keyCount !== 12) bad(`有 ${keyCount} 个关卡缺少 keys 数组`);
+if (keyCount !== 11) bad(`有 ${keyCount} 个关卡缺少 keys 数组`);
 else ok('每个关卡均含 keys 数组');
+if (wordsSrc.includes('"animal-2"')) bad('动物进阶关卡未合并');
+if (!wordsSrc.includes('slice(0, 3)')) bad('每题应生成 4 个选项（1 正确 + 3 干扰）');
+else ok('每题 4 个选项');
 if (wordRows.length !== 130) bad(`单词数应为 130，实测 ${wordRows.length}`);
 else ok('单词数 = 130');
 for (const id of ['weather-1', 'action-1']) {
@@ -104,8 +107,9 @@ ok('界面返回按钮 + Android 返回键监听齐全');
 // 9. 刘海屏 / 状态栏安全区适配
 if (!cssSrc.includes('env(safe-area-inset-top')) bad('styles.css 未使用 safe-area-inset-top');
 if (!cssSrc.includes('env(safe-area-inset-bottom')) bad('styles.css 未使用 safe-area-inset-bottom');
+if (!cssSrc.includes('--top-guard')) bad('styles.css 缺少 Android WebView 顶部安全区兜底');
 if (!/viewport-fit=cover/.test(readFileSync(join(ROOT, 'index.html'), 'utf8'))) bad('index.html 缺少 viewport-fit=cover');
-ok('刘海屏安全区适配齐全');
+ok('刘海屏安全区适配齐全（含 WebView 兜底）');
 
 // 10. 应用内更新：Rust 插件 + 权限 + 前端下载/安装链路
 const libRs = readFileSync(join(ROOT, 'src-tauri/src/lib.rs'), 'utf8');

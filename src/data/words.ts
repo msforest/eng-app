@@ -1,5 +1,5 @@
 // 英语单词闯关 · 词库与出题逻辑
-// 由 scripts/sync-words.mjs 从原微信小程序 wq-words.js 自动同步，共 130 个单词 / 12 个关卡。
+// 由 scripts/sync-words.mjs 从原微信小程序 wq-words.js 自动同步，共 130 个单词 / 11 个关卡。
 // 路径统一为 /assets/... （Tauri WebView 中解析为 tauri://localhost/assets/...）
 
 export interface Word {
@@ -174,13 +174,8 @@ export const WORDS: Record<string, Word> = {
 export const LEVELS: Level[] = [
   {
     id: "animal-1", category: "animal", categoryName: "动物",
-    name: "动物入门", icon: "🐾", tone: "#E8F3FF",
-    keys: ["cat", "dog", "rabbit", "fox", "panda", "lion", "tiger", "monkey", "elephant", "horse"],
-  },
-  {
-    id: "animal-2", category: "animal", categoryName: "动物",
-    name: "动物进阶", icon: "🐾", tone: "#E8F3FF",
-    keys: ["bear", "pig", "cow", "frog", "bird", "fish", "sheep", "duck", "turtle", "snake"],
+    name: "动物大集合", icon: "🐾", tone: "#E8F3FF",
+    keys: ["cat", "dog", "rabbit", "fox", "panda", "lion", "tiger", "monkey", "elephant", "horse", "bear", "pig", "cow", "frog", "bird", "fish", "sheep", "duck", "turtle", "snake"],
   },
   {
     id: "color-1", category: "color", categoryName: "颜色",
@@ -250,11 +245,11 @@ export function shuffle<T>(list: T[]): T[] {
   return result;
 }
 
-// 出题：每关 10 题（数字关 20 题），每题 1 个正确答案 + 2 个干扰项，顺序打乱
+// 出题：每题 1 个正确答案 + 3 个干扰项（共 4 个选项），顺序打乱
 export function buildQuestions(level: Level): Question[] {
   const pool = level.keys.map((key) => WORDS[key]).filter((item): item is Word => Boolean(item));
   return shuffle(pool).map((answer) => {
-    const distractors = shuffle(pool.filter((item) => item.key !== answer.key)).slice(0, 2);
+    const distractors = shuffle(pool.filter((item) => item.key !== answer.key)).slice(0, 3);
     const options = shuffle([answer].concat(distractors));
     let correctIndex = 0;
     for (let i = 0; i < options.length; i += 1) {
