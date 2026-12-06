@@ -96,6 +96,12 @@ jobs:
       - name: Init Tauri Android project (idempotent)
         run: npm run tauri android init
 
+      # 必须显式调用 tauri icon：init 只会在 gen 目录不存在时复制默认 Tauri 图标，
+      # 后续仅更新 src-tauri/icons/icon.png 并不会刷新 Android 启动图标。
+      # 这一步会把 src-tauri/icons/icon.png 生成到 gen/android/.../mipmap-*。
+      - name: Generate Android launcher icons from app icon
+        run: npx tauri icon src-tauri/icons/icon.png
+
       - name: Build release APK (arm64 only)
         # --target aarch64 让 Tauri 只编译 arm64-v8a，产物在 apk/arm64/ 下，
         # 不再生成 universal 通用包

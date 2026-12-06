@@ -59,7 +59,7 @@ export default function Home({ onStart }: HomeProps) {
 
       <div className="section-heading">
         <span className="section-title">选择关卡</span>
-        <span className="section-hint">答对 60% 即可解锁下一关</span>
+        <span className="section-hint">任意关卡均可直接挑战</span>
       </div>
 
       <div className="level-list">
@@ -67,14 +67,8 @@ export default function Home({ onStart }: HomeProps) {
           <button
             type="button"
             key={item.id}
-            className={`card level-card${item.unlocked ? '' : ' level-locked'}`}
-            onClick={() => {
-              if (!item.unlocked) {
-                window.alert('先完成上一关吧');
-                return;
-              }
-              onStart(item.id);
-            }}
+            className="card level-card"
+            onClick={() => onStart(item.id)}
           >
             <span className="level-icon" style={{ background: item.tone }}>{item.icon}</span>
             <span className="level-body">

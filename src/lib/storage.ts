@@ -55,15 +55,9 @@ export function saveResult(levelId: string, score: number, total: number): Progr
   return progress;
 }
 
-// 第 0 关恒解锁；其余关卡需上一关最高分达到该关题目数的 60%
-export function isLevelUnlocked(levelIndex: number, progress: Progress): boolean {
-  if (levelIndex === 0) return true;
-  const previousLevel = LEVELS[levelIndex - 1];
-  if (!previousLevel) return false;
-  const record = progress[previousLevel.id];
-  if (!record) return false;
-  const passLine = Math.ceil(previousLevel.keys.length * 0.6);
-  return (record.best || 0) >= passLine;
+// 所有关卡始终可进入，关卡之间不再有依赖关系
+export function isLevelUnlocked(_levelIndex: number, _progress: Progress): boolean {
+  return true;
 }
 
 export function starText(count: number): string {
