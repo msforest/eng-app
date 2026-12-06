@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import UpdateCard from './UpdateCard';
 import { LEVELS } from '../data/words';
 import { isLevelUnlocked, readProgress, starText } from '../lib/storage';
 
@@ -95,6 +96,8 @@ export default function Home({ onStart }: HomeProps) {
           看中文提示，从三张图片里选出对应的英文单词。点任意图片都会发音并显示单词，选对就有星星和烟花。
         </span>
       </div>
+
+      <UpdateCard />
     </div>
   );
 }

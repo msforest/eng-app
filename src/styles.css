@@ -412,3 +412,56 @@ button { font-family: inherit; cursor: pointer; border: none; }
 .primary-button { background: var(--blue); color: #fff; }
 .ghost-button { background: #eef3fa; color: var(--blue); }
 .action-button:active { opacity: 0.85; }
+
+/* ---------- 检查更新 ---------- */
+.update-card {
+  margin-top: 16px;
+  padding: 16px;
+}
+.update-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.update-info { display: flex; flex-direction: column; gap: 4px; }
+.update-title { font-size: clamp(14px, 3.9vw, 18px); font-weight: 700; }
+.update-version { color: var(--muted); font-size: clamp(11px, 3vw, 14px); }
+.update-button {
+  flex: none;
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: var(--blue);
+  color: #fff;
+  font-size: clamp(12px, 3.4vw, 16px);
+  font-weight: 600;
+}
+.update-button:disabled { opacity: 0.6; cursor: default; }
+.update-button:active:not(:disabled) { opacity: 0.85; }
+.update-progress {
+  height: 6px;
+  margin-top: 12px;
+  border-radius: 4px;
+  background: #e6ecf5;
+  overflow: hidden;
+}
+.update-progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--blue);
+  transition: width 0.2s ease;
+}
+.update-message {
+  margin-top: 10px;
+  color: var(--green);
+  font-size: clamp(11px, 3vw, 14px);
+  line-height: 1.5;
+}
+.update-error { color: var(--danger); }
+.update-hint {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: clamp(10px, 2.8vw, 13px);
+  line-height: 1.5;
+}

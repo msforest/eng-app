@@ -1,6 +1,6 @@
 [package]
 name = "word-quest-android"
-version = "0.1.2"
+version = "0.1.3"
 description = "英语单词闯关 - Tauri v2 Android App"
 authors = ["WorkBuddy"]
 edition = "2021"
@@ -14,6 +14,9 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 tauri = { version = "2", features = [] }
+# 应用内更新：download 写 APK 到 cacheDir，installer 拉起系统安装器
+tauri-plugin-upload = "2"
+tauri-plugin-android-installer = "0.1"
 
 [features]
 custom-protocol = ["tauri/custom-protocol"]

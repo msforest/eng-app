@@ -107,6 +107,26 @@ if (!cssSrc.includes('env(safe-area-inset-bottom')) bad('styles.css 未使用 sa
 if (!/viewport-fit=cover/.test(readFileSync(join(ROOT, 'index.html'), 'utf8'))) bad('index.html 缺少 viewport-fit=cover');
 ok('刘海屏安全区适配齐全');
 
+// 10. 应用内更新：Rust 插件 + 权限 + 前端下载/安装链路
+const libRs = readFileSync(join(ROOT, 'src-tauri/src/lib.rs'), 'utf8');
+const cargoToml = readFileSync(join(ROOT, 'src-tauri/Cargo.toml'), 'utf8');
+const caps = readFileSync(join(ROOT, 'src-tauri/capabilities/default.json'), 'utf8');
+const updaterSrc = readFileSync(join(ROOT, 'src/lib/updater.ts'), 'utf8');
+const pkg2 = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+if (!cargoToml.includes('tauri-plugin-upload')) bad('Cargo.toml 缺少 upload 插件');
+if (!cargoToml.includes('tauri-plugin-android-installer')) bad('Cargo.toml 缺少 android-installer 插件');
+if (!libRs.includes('tauri_plugin_upload::init()')) bad('lib.rs 未注册 upload 插件');
+if (!libRs.includes('tauri_plugin_android_installer::init()')) bad('lib.rs 未注册 installer 插件');
+if (!caps.includes('upload:default')) bad('capability 缺少 upload:default');
+if (!caps.includes('android-installer:default')) bad('capability 缺少 android-installer:default');
+if (!pkg2.dependencies?.['@tauri-apps/plugin-upload']) bad('package.json 缺少 @tauri-apps/plugin-upload');
+if (!pkg2.dependencies?.['tauri-plugin-android-installer-api']) bad('package.json 缺少 installer API 包');
+for (const needle of ['releases/latest', 'appCacheDir', 'canInstall', 'requestInstallPermission', 'install(apkPath)']) {
+  if (!updaterSrc.includes(needle)) bad(`updater.ts 缺少更新链路: ${needle}`);
+}
+if (!readFileSync(join(ROOT, 'src/components/Home.tsx'), 'utf8').includes('UpdateCard')) bad('首页未挂更新按钮');
+ok('应用内更新链路齐全');
+
 console.log('\n=== 自检结果 ===');
 pass.forEach((m) => console.log(`  [OK]   ${m}`));
 fail.forEach((m) => console.log(`  [FAIL] ${m}`));

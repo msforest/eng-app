@@ -3,5 +3,9 @@
   "identifier": "default",
   "description": "WordQuest mobile capability - core defaults only, no filesystem or shell access",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "permissions": [
+    "core:default",
+    "upload:default",
+    "android-installer:default"
+  ]
 }
