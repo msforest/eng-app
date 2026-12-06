@@ -1,26 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
 <rect x="0" y="0" width="256" height="256" rx="36" fill="#FFF8DC"/>
-<g stroke="#6B5200" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-<rect x="112" y="72" width="34" height="18" rx="5" fill="#FFFDF2" stroke-width="4"/>
+<g stroke="#6B5200" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+<!-- TAXI 顶灯 -->
+<rect x="100" y="56" width="56" height="22" rx="5" fill="#FFFDF2" stroke-width="3.5"/>
+<text x="128" y="72" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="14" fill="#E65100" stroke="none">TAXI</text>
+<!-- 车身 -->
 <path d="M30 154 L50 112 Q58 96 76 96 L180 96 Q198 96 206 112 L226 154 L226 178 Q226 190 214 190 L42 190 Q30 190 30 178 Z" fill="#FFCA28"/>
+<!-- 车窗 -->
 <path d="M66 112 L96 112 L96 142 L48 142 Z" fill="#D7F3FF"/>
 <path d="M106 112 L174 112 L188 142 L106 142 Z" fill="#D7F3FF"/>
 <path d="M101 112 L101 142" fill="none" stroke-width="4"/>
-<rect x="40" y="152" width="14" height="12" fill="#37474F" stroke="none"/>
-<rect x="54" y="152" width="14" height="12" fill="#FFFFFF" stroke="none"/>
-<rect x="68" y="152" width="14" height="12" fill="#37474F" stroke="none"/>
-<rect x="82" y="152" width="14" height="12" fill="#FFFFFF" stroke="none"/>
-<rect x="96" y="152" width="14" height="12" fill="#37474F" stroke="none"/>
-<rect x="110" y="152" width="14" height="12" fill="#FFFFFF" stroke="none"/>
-<rect x="124" y="152" width="14" height="12" fill="#37474F" stroke="none"/>
-<rect x="138" y="152" width="14" height="12" fill="#FFFFFF" stroke="none"/>
-<rect x="152" y="152" width="14" height="12" fill="#37474F" stroke="none"/>
-<rect x="166" y="152" width="14" height="12" fill="#FFFFFF" stroke="none"/>
-<rect x="180" y="152" width="14" height="12" fill="#37474F" stroke="none"/>
-<rect x="194" y="152" width="14" height="12" fill="#FFFFFF" stroke="none"/>
-<circle cx="78" cy="190" r="18" fill="#37474F"/>
-<circle cx="78" cy="190" r="8" fill="#CFD8DC" stroke-width="3"/>
-<circle cx="178" cy="190" r="18" fill="#37474F"/>
-<circle cx="178" cy="190" r="8" fill="#CFD8DC" stroke-width="3"/>
+<!-- 黑白格子腰带（出租车标志） -->
+<rect x="42" y="150" width="172" height="13" fill="#FFFFFF" stroke="none"/>
+<path d="M58 150 L58 163 M90 150 L90 163 M122 150 L122 163 M154 150 L154 163 M186 150 L186 163" fill="none" stroke="#37474F" stroke-width="7"/>
+<!-- 车轮 -->
+<circle cx="78" cy="190" r="17" fill="#37474F"/>
+<circle cx="78" cy="190" r="7" fill="#CFD8DC" stroke-width="2.5"/>
+<circle cx="178" cy="190" r="17" fill="#37474F"/>
+<circle cx="178" cy="190" r="7" fill="#CFD8DC" stroke-width="2.5"/>
 </g>
 </svg>

@@ -56,8 +56,8 @@ push 到 `main` 会自动触发；也可以在 Actions 页面手动点 **Run wor
 **方式 A：打 tag（推荐）**
 
 ```bash
-git tag v0.1.1
-git push origin v0.1.1
+git tag v0.1.2
+git push origin v0.1.2
 ```
 
 `v*` tag 推送后，workflow 构建完会自动创建同名 Release 并把 APK 作为附件上传。用户打开仓库首页右侧 **Releases** 就能直接下载。

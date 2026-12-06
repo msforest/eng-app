@@ -25,33 +25,41 @@ else ok(`版本号一致 (${conf.version})`);
 if (!/^[a-z][a-z0-9]*(\.[a-z][a-z0-9]*){2,}$/.test(conf.identifier)) bad(`identifier 非合法 Android 包名: ${conf.identifier}`);
 else ok(`identifier 合法: ${conf.identifier}`);
 
-// 3. 词库覆盖：从 words.ts 提取所有 keys，检查图片/音频是否存在
+// 3. 词库覆盖：从 words.ts 提取所有 w() 调用，检查图片/音频是否存在
 const wordsSrc = readFileSync(join(ROOT, 'src/data/words.ts'), 'utf8');
-const imageNames = [...wordsSrc.matchAll(/w\([^,]+,[^,]+,[^,]+,\s*'([^']+)'/g)].map((m) => m[1]);
-const keyNames = [...wordsSrc.matchAll(/^\s{2}([a-z_]+): w\(/gm)].map((m) => m[1]);
+const wordRows = [...wordsSrc.matchAll(/^\s{2}"[a-z_]+":\s*w\((.+)\),?$/gm)].map((m) => m[1]);
+// w(key, word, zh, image, audio) → 提示词索引 3=image, 4=audio
+const imageNames = wordRows.map((row) => [...row.matchAll(/"([^"]+)"/g)].map((m) => m[1])[3]);
+const audioNames = wordRows.map((row) => [...row.matchAll(/"([^"]+)"/g)].map((m) => m[1])[4]);
 const imgDir = join(ROOT, 'public/assets/images');
 const audDir = join(ROOT, 'public/assets/audio');
 const actualImages = new Set(readdirSync(imgDir));
 const actualAudio = new Set(readdirSync(audDir));
 const missingImages = imageNames.filter((n) => !actualImages.has(n));
-const missingAudio = keyNames.filter((n) => !actualAudio.has(`${n}.mp3`));
+const missingAudio = audioNames.filter((n) => !actualAudio.has(`${n}.mp3`));
 if (missingImages.length) bad(`词库引用图片缺失: ${missingImages.join(', ')}`);
 else ok(`词库图片引用完整 (${imageNames.length} 项)`);
 if (missingAudio.length) bad(`词库音频缺失: ${missingAudio.join(', ')}`);
-else ok(`词库音频引用完整 (${keyNames.length} 项)`);
+else ok(`词库音频引用完整 (${audioNames.length} 项)`);
 
-const fixedAudio = ['prompt-prefix.mp3', 'correct.mp3', 'wrong.mp3'];
+const fixedAudio = ['prompt-prefix.mp3', 'correct.mp3', 'correct-chime.mp3', 'wrong.mp3'];
 const missingFixed = fixedAudio.filter((n) => !actualAudio.has(n));
 if (missingFixed.length) bad(`固定语音缺失: ${missingFixed.join(', ')}`);
 else ok('提示/答对/答错语音齐全');
 
-// 4. 10 个关卡、100 个单词
-const levelCount = (wordsSrc.match(/^\s{4}id: '/gm) || []).length;
-if (levelCount !== 10) bad(`关卡数应为 10，实测 ${levelCount}`);
-else ok('关卡数 = 10');
+// 4. 12 个关卡、130 个单词（原小程序 12-02 更新后）
+const levelCount = (wordsSrc.match(/^\s{4}id: "/gm) || []).length;
+if (levelCount !== 12) bad(`关卡数应为 12，实测 ${levelCount}`);
+else ok('关卡数 = 12');
 const keyCount = (wordsSrc.match(/^\s{4}keys: \[/gm) || []).length;
-if (keyCount !== 10) bad(`有 ${keyCount} 个关卡缺少 keys 数组`);
+if (keyCount !== 12) bad(`有 ${keyCount} 个关卡缺少 keys 数组`);
 else ok('每个关卡均含 keys 数组');
+if (wordRows.length !== 130) bad(`单词数应为 130，实测 ${wordRows.length}`);
+else ok('单词数 = 130');
+for (const id of ['weather-1', 'action-1']) {
+  if (!wordsSrc.includes(`"${id}"`)) bad(`缺少新增关卡 ${id}`);
+}
+ok('新增天气/动作关卡齐全');
 
 // 5. workflow 关键配置
 const wf = readFileSync(join(ROOT, '.github/workflows/android.yml'), 'utf8');
@@ -73,6 +81,31 @@ for (const f of ['src/App.tsx', 'src/main.tsx', 'src/components/Home.tsx', 'src/
   if (!existsSync(join(ROOT, f))) bad(`缺少前端文件: ${f}`);
 }
 ok('前端入口与三页面齐全');
+
+// 7. 答题交互：5 秒倒计时 + 手动下一题 + 答对音效
+const quizSrc = readFileSync(join(ROOT, 'src/components/Quiz.tsx'), 'utf8');
+for (const needle of ['CORRECT_CHIME_AUDIO', 'startCountdown', 'handleNextTap', 'nextCountdown', 'setInterval']) {
+  if (!quizSrc.includes(needle)) bad(`Quiz 缺少交互逻辑: ${needle}`);
+}
+const cssSrc = readFileSync(join(ROOT, 'src/styles.css'), 'utf8');
+if (!cssSrc.includes('.next-button')) bad('styles.css 缺少下一题按钮样式');
+ok('倒计时/下一题按钮/答对音效逻辑齐全');
+
+// 8. 返回能力：界面返回按钮 + Android 物理返回键监听
+const appSrc = readFileSync(join(ROOT, 'src/App.tsx'), 'utf8');
+if (!quizSrc.includes('onBack')) bad('Quiz 缺少 onBack 返回回调');
+if (!quizSrc.includes('back-button')) bad('Quiz 页面缺少返回按钮');
+if (!appSrc.includes('onBackButtonPress')) bad('App 未监听 Android 物理返回键');
+if (!appSrc.includes("isRootView")) bad('首页未交还系统返回键行为');
+const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+if (!pkg.dependencies?.['@tauri-apps/api']) bad('package.json 缺少 @tauri-apps/api 依赖');
+ok('界面返回按钮 + Android 返回键监听齐全');
+
+// 9. 刘海屏 / 状态栏安全区适配
+if (!cssSrc.includes('env(safe-area-inset-top')) bad('styles.css 未使用 safe-area-inset-top');
+if (!cssSrc.includes('env(safe-area-inset-bottom')) bad('styles.css 未使用 safe-area-inset-bottom');
+if (!/viewport-fit=cover/.test(readFileSync(join(ROOT, 'index.html'), 'utf8'))) bad('index.html 缺少 viewport-fit=cover');
+ok('刘海屏安全区适配齐全');
 
 console.log('\n=== 自检结果 ===');
 pass.forEach((m) => console.log(`  [OK]   ${m}`));

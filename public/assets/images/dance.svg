@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<rect x="0" y="0" width="256" height="256" rx="36" fill="#F3E5F5"/>
+<!-- 舞台（跳舞标志） -->
+<ellipse cx="128" cy="214" rx="90" ry="12" fill="#CE93D8"/>
+<path d="M38 214 L38 224 M218 214 L218 224" fill="none" stroke="#AB47BC" stroke-width="6" stroke-linecap="round"/>
+<!-- 跳舞小人：身体侧扭，一手叉腰一手上扬，单脚点地 -->
+<circle cx="130" cy="80" r="24" fill="#FFCC80" stroke="#6D4C41" stroke-width="4"/>
+<circle cx="122" cy="76" r="3" fill="#3E2723"/><circle cx="138" cy="76" r="3" fill="#3E2723"/>
+<path d="M120 88 Q130 98 140 86" fill="none" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/>
+<!-- 侧扭的身体 -->
+<path d="M130 104 L120 152" fill="none" stroke="#AB47BC" stroke-width="20" stroke-linecap="round"/>
+<!-- 一手高高上扬，一手叉腰 -->
+<path d="M126 114 L164 64" fill="none" stroke="#FFCC80" stroke-width="11" stroke-linecap="round"/>
+<path d="M116 118 L88 134 L104 146" fill="none" stroke="#FFCC80" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- 单脚点地，另一脚翘起 -->
+<path d="M120 152 L138 196 L154 204 M120 152 L92 178 L72 168" fill="none" stroke="#7B1FA2" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- 音符 -->
+<g fill="#AB47BC" stroke="none">
+<ellipse cx="42" cy="98" rx="9" ry="6" transform="rotate(-20 42 98)"/>
+<ellipse cx="204" cy="60" rx="9" ry="6" transform="rotate(-20 204 60)"/>
+</g>
+<path d="M49 96 L49 64 L64 58" fill="none" stroke="#AB47BC" stroke-width="4" stroke-linecap="round"/>
+<path d="M211 58 L211 34" fill="none" stroke="#AB47BC" stroke-width="4" stroke-linecap="round"/>
+</svg>

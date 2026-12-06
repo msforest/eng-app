@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<rect x="0" y="0" width="256" height="256" rx="36" fill="#E3F2FD"/>
+<!-- 地面 -->
+<path d="M24 214 L232 214" fill="none" stroke="#90CAF9" stroke-width="6" stroke-linecap="round"/>
+<!-- 一串脚印（走路标志） -->
+<g fill="#64B5F6">
+<ellipse cx="56" cy="198" rx="9" ry="13" transform="rotate(-15 56 198)"/>
+<ellipse cx="88" cy="190" rx="9" ry="13" transform="rotate(-15 88 190)"/>
+<ellipse cx="120" cy="198" rx="9" ry="13" transform="rotate(-15 120 198)"/>
+</g>
+<!-- 直立小人：从容迈步，手臂自然下垂摆动 -->
+<circle cx="134" cy="74" r="24" fill="#FFCC80" stroke="#6D4C41" stroke-width="4"/>
+<circle cx="126" cy="72" r="3" fill="#3E2723"/><circle cx="142" cy="72" r="3" fill="#3E2723"/>
+<path d="M126 82 Q134 90 142 82" fill="none" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/>
+<path d="M134 98 L134 148" fill="none" stroke="#42A5F5" stroke-width="20" stroke-linecap="round"/>
+<path d="M130 108 L114 148 M138 108 L154 148" fill="none" stroke="#FFCC80" stroke-width="11" stroke-linecap="round"/>
+<path d="M134 148 L118 186 L104 198 M134 148 L150 186 L164 198" fill="none" stroke="#1565C0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<rect x="0" y="0" width="256" height="256" rx="36" fill="#E8EAF6"/>
+<!-- 床 -->
+<path d="M30 168 L226 168 L226 206 L30 206 Z" fill="#9FA8DA" stroke="#3949AB" stroke-width="5" stroke-linejoin="round"/>
+<path d="M30 168 L30 220 M226 168 L226 220" fill="none" stroke="#3949AB" stroke-width="8" stroke-linecap="round"/>
+<!-- 枕头 -->
+<ellipse cx="70" cy="160" rx="38" ry="14" fill="#FFFFFF" stroke="#5C6BC0" stroke-width="4"/>
+<!-- 躺着的小人 -->
+<circle cx="78" cy="142" r="22" fill="#FFCC80" stroke="#6D4C41" stroke-width="4"/>
+<path d="M70 140 Q74 138 78 140 M84 140 Q88 138 92 140" fill="none" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/>
+<path d="M78 148 Q84 154 90 148" fill="none" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/>
+<path d="M96 150 L172 156" fill="none" stroke="#5C6BC0" stroke-width="20" stroke-linecap="round"/>
+<path d="M172 156 L196 150" fill="none" stroke="#FFCC80" stroke-width="11" stroke-linecap="round"/>
+<!-- Zzz -->
+<text x="130" y="104" font-family="Arial" font-weight="bold" font-size="26" fill="#3949AB" stroke="none">z</text>
+<text x="156" y="80" font-family="Arial" font-weight="bold" font-size="34" fill="#3949AB" stroke="none">Z</text>
+<text x="190" y="48" font-family="Arial" font-weight="bold" font-size="44" fill="#3949AB" stroke="none">Z</text>
+</svg>

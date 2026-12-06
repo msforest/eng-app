@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<rect x="0" y="0" width="256" height="256" rx="36" fill="#E8EAF6"/>
+<!-- 地面 -->
+<path d="M32 214 L224 214" fill="none" stroke="#9FA8DA" stroke-width="6" stroke-linecap="round"/>
+<!-- 站立小人（笔直，双臂自然下垂） -->
+<circle cx="128" cy="66" r="24" fill="#FFCC80" stroke="#6D4C41" stroke-width="4"/>
+<circle cx="120" cy="64" r="3" fill="#3E2723"/><circle cx="136" cy="64" r="3" fill="#3E2723"/>
+<path d="M120 74 Q128 82 136 74" fill="none" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/>
+<path d="M128 90 L128 150" fill="none" stroke="#3F51B5" stroke-width="20" stroke-linecap="round"/>
+<path d="M118 100 L106 154 M138 100 L150 154" fill="none" stroke="#FFCC80" stroke-width="11" stroke-linecap="round"/>
+<path d="M120 150 L116 202 M136 150 L140 202" fill="none" stroke="#1A237E" stroke-width="11" stroke-linecap="round"/>
+</svg>

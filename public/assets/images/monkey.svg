@@ -1,13 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
 <rect x="0" y="0" width="256" height="256" rx="36" fill="#F3E5F5"/>
-<g stroke="#5D4037" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-<circle cx="58" cy="128" r="28" fill="#8D6E63"/><circle cx="198" cy="128" r="28" fill="#8D6E63"/>
-<circle cx="58" cy="128" r="14" fill="#D7A98C" stroke="none"/><circle cx="198" cy="128" r="14" fill="#D7A98C" stroke="none"/>
-<circle cx="128" cy="126" r="68" fill="#8D6E63"/>
-<ellipse cx="128" cy="142" rx="48" ry="42" fill="#FFE0B2" stroke="none"/>
-<path d="M92 96 Q128 66 164 96" fill="none" stroke="#5D4037" stroke-width="12"/>
-<circle cx="110" cy="130" r="7" fill="#3E2723" stroke="none"/><circle cx="146" cy="130" r="7" fill="#3E2723" stroke="none"/>
-<ellipse cx="128" cy="158" rx="20" ry="12" fill="#BCAAA4" stroke="none"/>
-<path d="M116 170 Q128 180 140 170" fill="none" stroke="#5D4037" stroke-width="4"/>
+<g stroke="#5D4037" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+<!-- 卷尾巴 -->
+<path d="M184 170 Q224 174 222 138 Q221 116 204 118 Q192 120 198 132" fill="none" stroke="#8D6E63" stroke-width="12"/>
+<!-- 后腿 -->
+<ellipse cx="90" cy="190" rx="28" ry="22" fill="#8D6E63"/>
+<ellipse cx="166" cy="190" rx="28" ry="22" fill="#8D6E63"/>
+<!-- 身体 -->
+<ellipse cx="128" cy="152" rx="58" ry="52" fill="#8D6E63"/>
+<!-- 肚子 -->
+<ellipse cx="128" cy="164" rx="36" ry="34" fill="#D7A98C" stroke="none"/>
+<!-- 前爪 -->
+<ellipse cx="98" cy="182" rx="14" ry="11" fill="#795548"/>
+<ellipse cx="158" cy="182" rx="14" ry="11" fill="#795548"/>
+<!-- 耳朵 -->
+<circle cx="72" cy="100" r="20" fill="#8D6E63"/>
+<circle cx="184" cy="100" r="20" fill="#8D6E63"/>
+<circle cx="72" cy="100" r="10" fill="#D7A98C" stroke="none"/>
+<circle cx="184" cy="100" r="10" fill="#D7A98C" stroke="none"/>
+<!-- 头 -->
+<circle cx="128" cy="96" r="56" fill="#8D6E63"/>
+<!-- 脸部（浅色心形） -->
+<path d="M128 74 Q92 66 92 100 Q92 138 128 142 Q164 138 164 100 Q164 66 128 74 Z" fill="#FFE0B2" stroke="none"/>
+<!-- 眼睛 -->
+<circle cx="108" cy="96" r="6" fill="#3E2723" stroke="none"/>
+<circle cx="148" cy="96" r="6" fill="#3E2723" stroke="none"/>
+<circle cx="110" cy="94" r="2" fill="#FFFFFF" stroke="none"/>
+<circle cx="150" cy="94" r="2" fill="#FFFFFF" stroke="none"/>
+<!-- 鼻子孔 -->
+<ellipse cx="120" cy="116" rx="3" ry="4" fill="#8D6E63" stroke="none"/>
+<ellipse cx="136" cy="116" rx="3" ry="4" fill="#8D6E63" stroke="none"/>
+<!-- 微笑 -->
+<path d="M112 124 Q128 138 144 124" fill="none" stroke="#5D4037" stroke-width="3.5"/>
 </g>
 </svg>

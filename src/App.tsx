@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { onBackButtonPress } from '@tauri-apps/api/app';
 import Home from './components/Home';
 import Quiz from './components/Quiz';
 import Result from './components/Result';
@@ -40,9 +41,42 @@ export default function App() {
     setView({ name: 'quiz', levelId });
   }, []);
 
+  // Android 物理/手势返回键：闯关中或结果页返回首页。
+  // 首页时不注册监听，交还系统默认行为（退出/切后台），避免按返回键没反应。
+  const isRootView = view.name === 'home';
+  const goHomeRef = useRef(goHome);
+  useEffect(() => {
+    goHomeRef.current = goHome;
+  }, [goHome]);
+
+  useEffect(() => {
+    if (isRootView || !/Android/i.test(navigator.userAgent)) return;
+    let listener: { unregister: () => void } | null = null;
+    let cancelled = false;
+    onBackButtonPress(() => goHomeRef.current())
+      .then((l) => {
+        if (cancelled) l.unregister();
+        else listener = l;
+      })
+      .catch(() => {
+        // 桌面预览或旧版 Tauri 无此 API 时忽略，界面返回按钮仍可用
+      });
+    return () => {
+      cancelled = true;
+      listener?.unregister();
+    };
+  }, [isRootView]);
+
   if (view.name === 'quiz') {
     // key 包含 levelId，保证「下一关」能重新初始化题目
-    return <Quiz key={view.levelId} levelId={view.levelId} onFinish={finishQuiz} />;
+    return (
+      <Quiz
+        key={view.levelId}
+        levelId={view.levelId}
+        onFinish={finishQuiz}
+        onBack={goHome}
+      />
+    );
   }
 
   if (view.name === 'result') {

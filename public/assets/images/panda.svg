@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<rect x="0" y="0" width="256" height="256" rx="36" fill="#E8F5E9"/>
+<g stroke="#37474F" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+<!-- 竹子 -->
+<path d="M200 222 L176 80" fill="none" stroke="#7CB342" stroke-width="10"/>
+<path d="M194 132 L208 128 M188 164 L202 160" fill="none" stroke="#558B2F" stroke-width="3"/>
+<path d="M178 96 Q162 78 148 90 Q164 100 178 96 Z" fill="#8BC34A"/>
+<!-- 后腿（黑） -->
+<ellipse cx="90" cy="190" rx="30" ry="24" fill="#263238"/>
+<ellipse cx="166" cy="190" rx="30" ry="24" fill="#263238"/>
+<!-- 身体（白） -->
+<ellipse cx="128" cy="154" rx="60" ry="52" fill="#FAFAFA"/>
+<!-- 黑色肩带 -->
+<path d="M78 130 Q128 114 178 130 L174 154 Q128 140 82 154 Z" fill="#263238" stroke="none"/>
+<!-- 前爪（黑，抱竹子） -->
+<ellipse cx="104" cy="178" rx="17" ry="13" fill="#263238"/>
+<ellipse cx="160" cy="174" rx="17" ry="13" fill="#263238"/>
+<!-- 耳朵（黑） -->
+<circle cx="84" cy="66" r="24" fill="#263238"/>
+<circle cx="172" cy="66" r="24" fill="#263238"/>
+<!-- 头（白） -->
+<circle cx="128" cy="96" r="56" fill="#FAFAFA"/>
+<!-- 眼圈（黑，倾斜） -->
+<ellipse cx="106" cy="92" rx="15" ry="19" fill="#263238" stroke="none" transform="rotate(-18 106 92)"/>
+<ellipse cx="150" cy="92" rx="15" ry="19" fill="#263238" stroke="none" transform="rotate(18 150 92)"/>
+<!-- 眼白+瞳孔 -->
+<circle cx="107" cy="92" r="6" fill="#FFFFFF" stroke="none"/>
+<circle cx="149" cy="92" r="6" fill="#FFFFFF" stroke="none"/>
+<circle cx="108" cy="93" r="3" fill="#263238" stroke="none"/>
+<circle cx="148" cy="93" r="3" fill="#263238" stroke="none"/>
+<!-- 鼻子 -->
+<ellipse cx="128" cy="116" rx="10" ry="7" fill="#263238" stroke="none"/>
+<!-- 嘴 -->
+<path d="M128 123 L128 130 M128 130 Q118 138 110 130 M128 130 Q138 138 146 130" fill="none" stroke="#37474F" stroke-width="3"/>
+</g>
+</svg>

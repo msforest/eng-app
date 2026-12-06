@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<rect x="0" y="0" width="256" height="256" rx="36" fill="#E1F5FE"/>
+<!-- 雪花 -->
+<g stroke="#29B6F6" stroke-width="4" stroke-linecap="round">
+<path d="M46 56 L46 76 M36 66 L56 66 M39 59 L53 73 M53 59 L39 73"/>
+<path d="M206 62 L206 82 M196 72 L216 72 M199 65 L213 79 M213 65 L199 79"/>
+<path d="M56 130 L56 146 M48 138 L64 138 M51 133 L61 143 M61 133 L51 143"/>
+<path d="M204 136 L204 152 M196 144 L212 144 M199 139 L209 149 M209 139 L199 149"/>
+</g>
+<!-- 雪人 -->
+<circle cx="128" cy="182" r="42" fill="#FFFFFF" stroke="#90A4AE" stroke-width="5"/>
+<circle cx="128" cy="126" r="30" fill="#FFFFFF" stroke="#90A4AE" stroke-width="5"/>
+<circle cx="118" cy="122" r="4" fill="#37474F"/>
+<circle cx="138" cy="122" r="4" fill="#37474F"/>
+<path d="M118 134 Q128 142 138 134" fill="none" stroke="#37474F" stroke-width="3" stroke-linecap="round"/>
+<path d="M128 104 L128 92" fill="none" stroke="#FF7043" stroke-width="6" stroke-linecap="round"/>
+<path d="M98 96 L158 96 L128 108 Z" fill="#42A5F5" stroke="#1565C0" stroke-width="4" stroke-linejoin="round"/>
+<path d="M100 172 L56 152 M156 172 L200 152" fill="none" stroke="#795548" stroke-width="6" stroke-linecap="round"/>
+</svg>

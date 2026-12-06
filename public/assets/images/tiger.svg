@@ -1,14 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
 <rect x="0" y="0" width="256" height="256" rx="36" fill="#FFF3E0"/>
-<g stroke="#5D3A00" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-<circle cx="82" cy="74" r="26" fill="#FFA726"/><circle cx="174" cy="74" r="26" fill="#FFA726"/>
-<circle cx="82" cy="74" r="12" fill="#F8BBD0" stroke="none"/><circle cx="174" cy="74" r="12" fill="#F8BBD0" stroke="none"/>
-<circle cx="128" cy="126" r="72" fill="#FFA726"/>
-<path d="M96 62 L108 92 M128 58 L128 92 M160 62 L148 92" fill="none" stroke="#4E342E" stroke-width="8"/>
-<path d="M62 126 L88 132 M194 126 L168 132" fill="none" stroke="#4E342E" stroke-width="8"/>
-<ellipse cx="128" cy="158" rx="42" ry="30" fill="#FFF3E0" stroke="none"/>
-<circle cx="108" cy="112" r="7" fill="#3E2723" stroke="none"/><circle cx="148" cy="112" r="7" fill="#3E2723" stroke="none"/>
-<path d="M118 146 L138 146 L128 158 Z" fill="#4E342E" stroke="none"/>
-<path d="M128 158 L128 168 M128 168 L114 174 M128 168 L142 174" fill="none" stroke="#4E342E" stroke-width="4"/>
+<g stroke="#5D3A00" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+<!-- 尾巴（带条纹） -->
+<path d="M188 168 Q226 172 228 138 Q230 114 212 112" fill="none" stroke="#FFA726" stroke-width="14"/>
+<path d="M222 122 L232 118 M226 142 L236 140 M218 160 L228 162" fill="none" stroke="#4E342E" stroke-width="5"/>
+<!-- 后腿 -->
+<ellipse cx="90" cy="190" rx="28" ry="22" fill="#F57C00"/>
+<ellipse cx="166" cy="190" rx="28" ry="22" fill="#F57C00"/>
+<!-- 身体 -->
+<ellipse cx="128" cy="152" rx="58" ry="52" fill="#FFA726"/>
+<!-- 身体条纹 -->
+<path d="M78 140 L98 148 M178 140 L158 148" fill="none" stroke="#4E342E" stroke-width="5"/>
+<!-- 白肚子 -->
+<ellipse cx="128" cy="166" rx="34" ry="30" fill="#FFF3E0" stroke="none"/>
+<!-- 前爪 -->
+<ellipse cx="98" cy="182" rx="15" ry="12" fill="#F57C00"/>
+<ellipse cx="158" cy="182" rx="15" ry="12" fill="#F57C00"/>
+<!-- 耳朵 -->
+<circle cx="84" cy="62" r="22" fill="#FFA726"/>
+<circle cx="172" cy="62" r="22" fill="#FFA726"/>
+<circle cx="84" cy="62" r="11" fill="#F8BBD0" stroke="none"/>
+<circle cx="172" cy="62" r="11" fill="#F8BBD0" stroke="none"/>
+<!-- 头 -->
+<circle cx="128" cy="94" r="56" fill="#FFA726"/>
+<!-- 额头"王"字斑纹 -->
+<path d="M116 52 L140 52 M128 52 L128 66 M114 66 L142 66" fill="none" stroke="#4E342E" stroke-width="5"/>
+<!-- 脸颊条纹 -->
+<path d="M78 90 L98 94 M80 106 L100 106 M178 90 L158 94 M176 106 L156 106" fill="none" stroke="#4E342E" stroke-width="5"/>
+<!-- 眼圈（白） -->
+<ellipse cx="106" cy="92" rx="12" ry="10" fill="#FFF3E0" stroke="none"/>
+<ellipse cx="150" cy="92" rx="12" ry="10" fill="#FFF3E0" stroke="none"/>
+<!-- 眼睛 -->
+<circle cx="106" cy="92" r="5" fill="#3E2723" stroke="none"/>
+<circle cx="150" cy="92" r="5" fill="#3E2723" stroke="none"/>
+<!-- 口鼻（白） -->
+<ellipse cx="128" cy="122" rx="30" ry="22" fill="#FFF3E0" stroke="none"/>
+<!-- 鼻子 -->
+<path d="M118 114 L138 114 L128 124 Z" fill="#4E342E" stroke="none"/>
+<!-- 嘴 -->
+<path d="M128 124 L128 130 M128 130 Q116 138 108 130 M128 130 Q140 138 148 130" fill="none" stroke="#4E342E" stroke-width="3"/>
 </g>
 </svg>

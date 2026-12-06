@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<rect x="0" y="0" width="256" height="256" rx="36" fill="#E8F5E9"/>
+<!-- 跑道线 -->
+<path d="M24 214 L232 214" fill="none" stroke="#81C784" stroke-width="6" stroke-linecap="round"/>
+<path d="M40 226 L96 226 M136 226 L192 226" fill="none" stroke="#A5D6A7" stroke-width="5" stroke-linecap="round"/>
+<!-- 强烈速度线（后方） -->
+<g fill="none" stroke="#FF8A65" stroke-width="6" stroke-linecap="round">
+<path d="M28 96 L74 96 M20 118 L62 118 M30 140 L70 140"/>
+</g>
+<!-- 奔跑小人：身体前倾，大步跨出 -->
+<circle cx="128" cy="74" r="24" fill="#FFCC80" stroke="#6D4C41" stroke-width="4"/>
+<circle cx="120" cy="72" r="3" fill="#3E2723"/><circle cx="136" cy="72" r="3" fill="#3E2723"/>
+<path d="M120 82 Q128 90 136 82" fill="none" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/>
+<path d="M116 98 L150 132" fill="none" stroke="#EF5350" stroke-width="20" stroke-linecap="round"/>
+<!-- 手臂前后大幅摆动 -->
+<path d="M124 104 L166 88 M124 108 L88 128" fill="none" stroke="#FFCC80" stroke-width="11" stroke-linecap="round"/>
+<!-- 双腿大步 -->
+<path d="M150 132 L196 138 L214 118 M150 132 L120 176 L84 182" fill="none" stroke="#C62828" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

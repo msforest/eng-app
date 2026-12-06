@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<rect x="0" y="0" width="256" height="256" rx="36" fill="#B3E5FC"/>
+<path d="M30 210 A98 98 0 0 1 226 210" fill="none" stroke="#EF5350" stroke-width="16"/>
+<path d="M46 210 A82 82 0 0 1 210 210" fill="none" stroke="#FFA726" stroke-width="16"/>
+<path d="M62 210 A66 66 0 0 1 194 210" fill="none" stroke="#FFEE58" stroke-width="16"/>
+<path d="M78 210 A50 50 0 0 1 178 210" fill="none" stroke="#66BB6A" stroke-width="16"/>
+<path d="M94 210 A34 34 0 0 1 162 210" fill="none" stroke="#42A5F5" stroke-width="16"/>
+<!-- 两端云朵 -->
+<path d="M18 214 Q12 190 38 190 Q50 176 66 190 Q84 190 80 214 Z" fill="#FFFFFF" stroke="#90A4AE" stroke-width="4" stroke-linejoin="round"/>
+<path d="M176 214 Q172 190 198 190 Q212 176 226 190 Q244 190 240 214 Z" fill="#FFFFFF" stroke="#90A4AE" stroke-width="4" stroke-linejoin="round"/>
+</svg>

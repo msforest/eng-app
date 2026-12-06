@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<rect x="0" y="0" width="256" height="256" rx="36" fill="#F3E5F5"/>
+<!-- 地面 -->
+<path d="M28 224 L228 224" fill="none" stroke="#CE93D8" stroke-width="6" stroke-linecap="round"/>
+<!-- 椅子（侧面，面朝右） -->
+<g stroke="#6D4C41" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="56" y="82" width="24" height="72" rx="8" fill="#A1887F"/>
+<rect x="56" y="148" width="130" height="15" rx="6" fill="#A1887F"/>
+<path d="M68 163 L68 218 M182 163 L182 218" fill="none" stroke-width="10"/>
+<path d="M68 202 L182 202" fill="none" stroke-width="5"/>
+</g>
+<!-- 小人：标准侧面坐姿，大腿水平+小腿垂直形成 L 形 -->
+<circle cx="106" cy="100" r="24" fill="#FFCC80" stroke="#6D4C41" stroke-width="4"/>
+<circle cx="98" cy="98" r="3" fill="#3E2723"/>
+<circle cx="114" cy="98" r="3" fill="#3E2723"/>
+<path d="M98 108 Q106 116 114 108" fill="none" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/>
+<!-- 身体竖直 -->
+<path d="M106 124 L106 148" fill="none" stroke="#42A5F5" stroke-width="22" stroke-linecap="round"/>
+<!-- 大腿水平（坐在座面上） -->
+<path d="M106 150 L150 150" fill="none" stroke="#1565C0" stroke-width="15" stroke-linecap="round"/>
+<!-- 小腿垂直 -->
+<path d="M150 150 L150 196" fill="none" stroke="#1565C0" stroke-width="13" stroke-linecap="round"/>
+<!-- 脚 -->
+<path d="M150 196 L168 196" fill="none" stroke="#37474F" stroke-width="9" stroke-linecap="round"/>
+<!-- 手臂放腿上 -->
+<path d="M108 132 L138 148" fill="none" stroke="#FFCC80" stroke-width="10" stroke-linecap="round"/>
+</svg>

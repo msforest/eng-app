@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<rect x="0" y="0" width="256" height="256" rx="36" fill="#E0F7FA"/>
+<!-- 地面 -->
+<path d="M32 214 L224 214" fill="none" stroke="#80DEEA" stroke-width="6" stroke-linecap="round"/>
+<!-- 站立小人 -->
+<circle cx="104" cy="76" r="24" fill="#FFCC80" stroke="#6D4C41" stroke-width="4"/>
+<circle cx="96" cy="74" r="3" fill="#3E2723"/><circle cx="112" cy="74" r="3" fill="#3E2723"/>
+<path d="M96 86 Q104 92 112 86" fill="none" stroke="#3E2723" stroke-width="4" stroke-linecap="round"/>
+<path d="M104 100 L104 154" fill="none" stroke="#00838F" stroke-width="20" stroke-linecap="round"/>
+<path d="M104 154 L96 202 M104 154 L116 202" fill="none" stroke="#006064" stroke-width="11" stroke-linecap="round"/>
+<!-- 举杯的手 -->
+<path d="M104 112 L140 96" fill="none" stroke="#FFCC80" stroke-width="11" stroke-linecap="round"/>
+<!-- 杯子 -->
+<path d="M140 66 L176 66 L172 104 Q158 112 144 104 Z" fill="#B3E5FC" stroke="#0277BD" stroke-width="5" stroke-linejoin="round"/>
+<path d="M176 76 Q194 76 190 92 Q186 102 174 98" fill="none" stroke="#0277BD" stroke-width="5"/>
+<path d="M148 84 L168 84 L166 100 Q158 104 150 100 Z" fill="#4FC3F7" stroke="none"/>
+<!-- 喝的水滴 -->
+<path d="M130 90 Q126 100 130 106 Q136 106 136 100 Q136 96 130 90 Z" fill="#29B6F6"/>
+</svg>

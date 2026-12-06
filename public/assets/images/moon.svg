@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<rect x="0" y="0" width="256" height="256" rx="36" fill="#263238"/>
+<!-- 星星 -->
+<g fill="#FFF59D">
+<path d="M52 60 L57 73 L70 78 L57 83 L52 96 L47 83 L34 78 L47 73 Z"/>
+<path d="M204 90 L208 100 L218 104 L208 108 L204 118 L200 108 L190 104 L200 100 Z"/>
+<path d="M180 52 L183 60 L191 63 L183 66 L180 74 L177 66 L169 63 L177 60 Z"/>
+<path d="M60 150 L63 158 L71 161 L63 164 L60 172 L57 164 L49 161 L57 158 Z"/>
+</g>
+<!-- 弯月 -->
+<path d="M160 44 Q90 52 90 128 Q90 200 164 204 Q120 180 120 128 Q120 76 160 44 Z" fill="#FFF59D" stroke="#F9A825" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="178" cy="96" r="4" fill="#5D4037"/>
+<circle cx="182" cy="140" r="4" fill="#5D4037"/>
+<path d="M174 118 Q182 126 190 118" fill="none" stroke="#5D4037" stroke-width="3" stroke-linecap="round"/>
+</svg>

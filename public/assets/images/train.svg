@@ -1,15 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-<rect x="0" y="0" width="256" height="256" rx="36" fill="#EEE8FF"/>
-<g stroke="#4527A0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-<path d="M32 160 Q40 78 118 70 L196 70 Q224 70 224 100 L224 166 Q224 182 208 182 L56 182 Q32 182 32 160 Z" fill="#7E57C2"/>
-<path d="M150 80 L186 80 Q208 80 208 100 L208 126 L150 126 Z" fill="#D7F3FF" stroke-width="4"/>
-<rect x="52" y="88" width="34" height="34" rx="6" fill="#D7F3FF" stroke-width="3"/>
-<rect x="94" y="88" width="34" height="34" rx="6" fill="#D7F3FF" stroke-width="3"/>
-<rect x="52" y="136" width="144" height="14" rx="7" fill="#FFD54F" stroke="none"/>
-<circle cx="80" cy="184" r="12" fill="#37474F"/>
-<circle cx="176" cy="184" r="12" fill="#37474F"/>
-<path d="M40 210 L216 210" fill="none" stroke="#607D8B" stroke-width="6"/>
-<path d="M64 202 L64 218" fill="none" stroke="#607D8B" stroke-width="5"/>
-<path d="M192 202 L192 218" fill="none" stroke="#607D8B" stroke-width="5"/>
+<rect x="0" y="0" width="256" height="256" rx="36" fill="#EDE7F6"/>
+<g stroke="#311B92" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<!-- 蒸汽烟 -->
+<circle cx="64" cy="52" r="15" fill="#FFFFFF" stroke="none" opacity="0.95"/>
+<circle cx="48" cy="36" r="12" fill="#FFFFFF" stroke="none" opacity="0.85"/>
+<circle cx="82" cy="30" r="10" fill="#FFFFFF" stroke="none" opacity="0.75"/>
+<circle cx="34" cy="24" r="8" fill="#FFFFFF" stroke="none" opacity="0.6"/>
+<!-- 铁轨枕木（画在轨道下层） -->
+<path d="M36 176 L28 196 M76 176 L68 196 M116 176 L108 196 M156 176 L148 196 M196 176 L188 196 M228 176 L220 196" fill="none" stroke="#8D6E63" stroke-width="7"/>
+<path d="M16 180 L240 180" fill="none" stroke="#607D8B" stroke-width="7"/>
+<!-- 烟囱 -->
+<path d="M62 84 L62 62 L84 62 L84 84 Z" fill="#37474F"/>
+<rect x="58" y="58" width="30" height="9" rx="3" fill="#263238"/>
+<!-- 锅炉（圆筒车头） -->
+<rect x="38" y="86" width="118" height="58" rx="28" fill="#C62828"/>
+<!-- 驾驶室 -->
+<path d="M150 76 L200 76 L208 144 L150 144 Z" fill="#B71C1C"/>
+<rect x="160" y="88" width="36" height="32" rx="4" fill="#D7F3FF"/>
+<!-- 车头灯 -->
+<circle cx="50" cy="116" r="9" fill="#FFD54F" stroke="#F9A825" stroke-width="3"/>
+<!-- 车轮 -->
+<circle cx="76" cy="158" r="17" fill="#37474F"/>
+<circle cx="126" cy="158" r="17" fill="#37474F"/>
+<circle cx="180" cy="158" r="13" fill="#37474F"/>
+<path d="M76 158 L126 158" fill="none" stroke="#90A4AE" stroke-width="4"/>
 </g>
 </svg>

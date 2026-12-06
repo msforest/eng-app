@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<rect x="0" y="0" width="256" height="256" rx="36" fill="#FFF3E0"/>
+<!-- 地面与影子 -->
+<path d="M32 224 L224 224" fill="none" stroke="#A1887F" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="128" cy="216" rx="34" ry="7" fill="#BCAAA4"/>
+<!-- 向上箭头（跳高标志） -->
+<path d="M210 196 L210 138 M200 152 L210 138 L220 152" fill="none" stroke="#FF7043" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- 腾空小人：双臂笔直高举过头，双腿收起离地 -->
+<circle cx="124" cy="96" r="24" fill="#FFCC80" stroke="#6D4C41" stroke-width="4"/>
+<circle cx="116" cy="92" r="3" fill="#3E2723"/><circle cx="132" cy="92" r="3" fill="#3E2723"/>
+<path d="M116 104 Q124 112 132 104" fill="none" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/>
+<path d="M124 120 L124 160" fill="none" stroke="#42A5F5" stroke-width="20" stroke-linecap="round"/>
+<path d="M116 124 L100 68 M132 124 L148 68" fill="none" stroke="#FFCC80" stroke-width="11" stroke-linecap="round"/>
+<path d="M124 160 L98 172 L110 194 M124 160 L150 172 L138 194" fill="none" stroke="#1565C0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

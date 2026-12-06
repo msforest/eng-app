@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<rect x="0" y="0" width="256" height="256" rx="36" fill="#ECEFF1"/>
+<!-- 远山 -->
+<path d="M20 190 L80 120 L128 170 L178 110 L236 190 Z" fill="#B0BEC5" opacity="0.6"/>
+<!-- 雾条 -->
+<g fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round">
+<path d="M30 92 Q70 80 110 92 Q150 104 190 92 Q220 84 238 92"/>
+<path d="M20 130 Q60 118 100 130 Q140 142 180 130 Q212 120 240 130"/>
+<path d="M34 168 Q74 156 114 168 Q154 180 194 168 Q220 160 240 168"/>
+</g>
+<!-- 小房子（隐约） -->
+<path d="M100 196 L100 166 L128 146 L156 166 L156 196 Z" fill="#90A4AE" opacity="0.85" stroke="#607D8B" stroke-width="4" stroke-linejoin="round"/>
+<rect x="120" y="176" width="16" height="20" fill="#607D8B"/>
+</svg>

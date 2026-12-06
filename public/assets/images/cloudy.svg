@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<rect x="0" y="0" width="256" height="256" rx="36" fill="#B3E5FC"/>
+<!-- 后云 -->
+<path d="M46 150 Q40 120 70 118 Q82 96 108 106 Q126 96 140 118 Q168 116 166 148 Z" fill="#ECEFF1" stroke="#90A4AE" stroke-width="5" stroke-linejoin="round"/>
+<!-- 前云 -->
+<path d="M92 196 Q86 162 122 160 Q136 136 166 150 Q200 148 198 194 Z" fill="#FFFFFF" stroke="#90A4AE" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="70" cy="76" r="22" fill="#FFF59D" opacity="0.9"/>
+</svg>

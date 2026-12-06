@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<rect x="0" y="0" width="256" height="256" rx="36" fill="#CFD8DC"/>
+<!-- 云 -->
+<path d="M60 104 Q60 74 92 74 Q108 50 140 62 Q162 56 174 78 Q206 80 202 106 Z" fill="#90A4AE" stroke="#455A64" stroke-width="5" stroke-linejoin="round"/>
+<!-- 雨滴 -->
+<g stroke="#1565C0" stroke-width="5" stroke-linecap="round">
+<path d="M78 122 L70 146 M112 122 L104 146 M146 122 L138 146 M180 122 L172 146"/>
+<path d="M96 158 L88 182 M164 158 L156 182"/>
+</g>
+<!-- 雨伞 -->
+<path d="M84 208 Q128 172 172 208 Z" fill="#EF5350" stroke="#B71C1C" stroke-width="5" stroke-linejoin="round"/>
+<path d="M128 208 L128 224" fill="none" stroke="#5D4037" stroke-width="5" stroke-linecap="round"/>
+</svg>

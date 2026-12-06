@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   buildQuestions,
   CORRECT_AUDIO,
+  CORRECT_CHIME_AUDIO,
   getLevel,
   PROMPT_PREFIX_AUDIO,
   Question,
@@ -14,6 +15,7 @@ import { saveResult } from '../lib/storage';
 interface QuizProps {
   levelId: string;
   onFinish: (levelId: string, score: number, total: number) => void;
+  onBack: () => void;
 }
 
 interface WordCard {
@@ -23,7 +25,7 @@ interface WordCard {
   isCorrect: boolean;
 }
 
-export default function Quiz({ levelId, onFinish }: QuizProps) {
+export default function Quiz({ levelId, onFinish, onBack }: QuizProps) {
   const level = getLevel(levelId);
   const questions = useRef<Question[]>(level ? buildQuestions(level) : []);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -32,15 +34,26 @@ export default function Quiz({ levelId, onFinish }: QuizProps) {
   const [feedback, setFeedback] = useState<'correct' | 'wrong' | ''>('');
   const [celebrate, setCelebrate] = useState(false);
   const [selectedKey, setSelectedKey] = useState('');
+  const [nextCountdown, setNextCountdown] = useState(0);
   const lockedRef = useRef(false);
   const finishedRef = useRef(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const countdownRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const countdownValueRef = useRef(0);
   // 分数镜像：语音回调是异步的，用 ref 读最新值，避免闭包拿到旧分数
   const scoreRef = useRef(score);
+  const advanceRef = useRef<() => void>(() => {});
 
   const question = questions.current[currentIndex] || null;
   const total = questions.current.length;
   const progress = total > 0 ? Math.round((currentIndex / total) * 100) : 0;
+
+  const clearCountdown = useCallback(() => {
+    if (countdownRef.current) {
+      clearInterval(countdownRef.current);
+      countdownRef.current = null;
+    }
+    countdownValueRef.current = 0;
+  }, []);
 
   // 播当前题提示语：前缀 + 目标单词（两段连播）
   const speakPrompt = useCallback((q: Question | null) => {
@@ -50,6 +63,8 @@ export default function Quiz({ levelId, onFinish }: QuizProps) {
   }, []);
 
   const advance = useCallback(() => {
+    clearCountdown();
+    setNextCountdown(0);
     const nextIndex = currentIndex + 1;
     if (nextIndex >= total) {
       if (finishedRef.current) return;
@@ -66,7 +81,30 @@ export default function Quiz({ levelId, onFinish }: QuizProps) {
     setSelectedKey('');
     lockedRef.current = false;
     // 新题提示语在下一题渲染后由 effect 触发，避免闭包装载旧 question
-  }, [currentIndex, total, levelId, score, onFinish]);
+  }, [currentIndex, total, levelId, onFinish, clearCountdown]);
+
+  // 保持 advance 的 ref 镜像最新，供倒计时与音频回调调用
+  useEffect(() => {
+    advanceRef.current = advance;
+  }, [advance]);
+
+  // 答对后先播「叮咚 + 恭喜」，播完启动 5 秒倒计时，期间可点按钮提前进入下一题
+  const startCountdown = useCallback(() => {
+    clearCountdown();
+    countdownValueRef.current = 5;
+    setNextCountdown(5);
+    countdownRef.current = setInterval(() => {
+      const left = countdownValueRef.current - 1;
+      countdownValueRef.current = left;
+      if (left <= 0) {
+        clearCountdown();
+        setNextCountdown(0);
+        advanceRef.current();
+      } else {
+        setNextCountdown(left);
+      }
+    }, 1000);
+  }, [clearCountdown]);
 
   useEffect(() => {
     // 进入每一题时自动播提示语
@@ -77,14 +115,21 @@ export default function Quiz({ levelId, onFinish }: QuizProps) {
   useEffect(() => {
     return () => {
       stop();
-      if (timerRef.current) clearTimeout(timerRef.current);
+      clearCountdown();
     };
-  }, []);
+  }, [clearCountdown]);
 
   const handleTitleTap = () => speakPrompt(question);
 
   const handleReplay = () => {
     if (wordCard) speak(wordCard.audio);
+  };
+
+  const handleNextTap = () => {
+    if (feedback !== 'correct') return;
+    clearCountdown();
+    setNextCountdown(0);
+    advanceRef.current();
   };
 
   const handleOptionTap = (option: Word) => {
@@ -110,7 +155,7 @@ export default function Quiz({ levelId, onFinish }: QuizProps) {
       } catch {
         // 无振动权限时忽略
       }
-      playList([CORRECT_AUDIO], () => advanceRef.current());
+      playList([CORRECT_CHIME_AUDIO, CORRECT_AUDIO], () => startCountdown());
     } else {
       playList([WRONG_AUDIO], () => {
         lockedRef.current = false;
@@ -118,15 +163,10 @@ export default function Quiz({ levelId, onFinish }: QuizProps) {
     }
   };
 
-  // advance 的 ref 镜像，解决语音回调闭包陈旧问题
-  const advanceRef = useRef(advance);
-  useEffect(() => {
-    advanceRef.current = advance;
-  }, [advance]);
-
   if (!level || !question) {
     return (
       <div className="page quiz-page">
+        <button type="button" className="back-button" onClick={onBack}>‹ 返回首页</button>
         <div className="card tip-card">关卡不存在，请返回首页重试。</div>
       </div>
     );
@@ -135,6 +175,9 @@ export default function Quiz({ levelId, onFinish }: QuizProps) {
   return (
     <div className="page quiz-page">
       <header className="quiz-header">
+        <button type="button" className="back-button" onClick={onBack} aria-label="返回首页">
+          ‹ 返回首页
+        </button>
         <div className="quiz-heading">
           <span className="quiz-level">{level.categoryName} · {level.name}</span>
           <span className="quiz-count">第 {currentIndex + 1} / {total} 题</span>
@@ -144,7 +187,7 @@ export default function Quiz({ levelId, onFinish }: QuizProps) {
         </div>
         <div className="score-row">
           <span className="score-text">已答对 {score} 题</span>
-          <span className="score-text">答对即自动进入下一题</span>
+          <span className="score-text">答对后 5 秒自动进入下一题</span>
         </div>
       </header>
 
@@ -197,6 +240,12 @@ export default function Quiz({ levelId, onFinish }: QuizProps) {
             {feedback === 'correct' ? '太棒了！★ ★ ★' : '再想想，点另一张图片试试～'}
           </span>
         </div>
+      )}
+
+      {feedback === 'correct' && (
+        <button type="button" className="next-button" onClick={handleNextTap}>
+          下一题{nextCountdown > 0 ? `（${nextCountdown}s）` : ''}
+        </button>
       )}
 
       {celebrate && (

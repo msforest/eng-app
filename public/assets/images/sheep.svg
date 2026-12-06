@@ -1,13 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
 <rect x="0" y="0" width="256" height="256" rx="36" fill="#F1F8E9"/>
-<g stroke="#424242" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<circle cx="84" cy="104" r="34" fill="#FFFFFF"/><circle cx="128" cy="82" r="36" fill="#FFFFFF"/>
-<circle cx="172" cy="104" r="34" fill="#FFFFFF"/><circle cx="96" cy="144" r="32" fill="#FFFFFF"/>
-<circle cx="160" cy="144" r="32" fill="#FFFFFF"/><circle cx="128" cy="128" r="40" fill="#FFFFFF"/>
-<ellipse cx="128" cy="116" rx="30" ry="34" fill="#616161" stroke="none"/>
-<ellipse cx="98" cy="108" rx="12" ry="7" fill="#616161" stroke="none"/>
-<ellipse cx="158" cy="108" rx="12" ry="7" fill="#616161" stroke="none"/>
-<circle cx="118" cy="110" r="5" fill="#FFFFFF" stroke="none"/><circle cx="138" cy="110" r="5" fill="#FFFFFF" stroke="none"/>
-<path d="M112 190 L112 214 M144 190 L144 214" fill="none" stroke="#616161" stroke-width="10"/>
+<g stroke="#5D4037" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<!-- 腿 -->
+<path d="M100 168 L100 206 M148 168 L148 206" fill="none" stroke="#616161" stroke-width="13"/>
+<path d="M92 206 L108 206 M140 206 L156 206" fill="none" stroke="#424242" stroke-width="10"/>
+<!-- 蓬松羊毛身体（一圈白色圆弧） -->
+<circle cx="90" cy="120" r="34" fill="#FFFFFF"/>
+<circle cx="128" cy="100" r="36" fill="#FFFFFF"/>
+<circle cx="168" cy="118" r="34" fill="#FFFFFF"/>
+<circle cx="98" cy="156" r="32" fill="#FFFFFF"/>
+<circle cx="160" cy="156" r="32" fill="#FFFFFF"/>
+<circle cx="128" cy="136" r="42" fill="#FFFFFF"/>
+<!-- 头部（灰色） -->
+<ellipse cx="128" cy="112" rx="34" ry="38" fill="#757575" stroke="#5D4037" stroke-width="4"/>
+<!-- 耳朵 -->
+<ellipse cx="96" cy="100" rx="13" ry="8" fill="#9E9E9E" transform="rotate(-20 96 100)"/>
+<ellipse cx="160" cy="100" rx="13" ry="8" fill="#9E9E9E" transform="rotate(20 160 100)"/>
+<!-- 眼睛 -->
+<circle cx="114" cy="108" r="5" fill="#FFFFFF" stroke="none"/>
+<circle cx="142" cy="108" r="5" fill="#FFFFFF" stroke="none"/>
+<circle cx="115" cy="109" r="2.4" fill="#212121" stroke="none"/>
+<circle cx="143" cy="109" r="2.4" fill="#212121" stroke="none"/>
+<!-- 口鼻 -->
+<ellipse cx="128" cy="132" rx="14" ry="10" fill="#BDBDBD" stroke="none"/>
+<path d="M124 130 Q128 134 132 130" fill="none" stroke="#424242" stroke-width="2.5"/>
 </g>
 </svg>

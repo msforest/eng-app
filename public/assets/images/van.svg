@@ -1,11 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
 <rect x="0" y="0" width="256" height="256" rx="36" fill="#E0F7FA"/>
-<g stroke="#006064" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-<path d="M24 88 L168 88 Q192 88 204 110 L228 148 L228 172 L24 172 Z" fill="#4DD0E1"/>
-<path d="M176 98 L190 98 Q202 98 208 114 L218 136 L176 136 Z" fill="#D7F3FF" stroke-width="3"/>
-<rect x="44" y="102" width="44" height="36" rx="5" fill="#D7F3FF" stroke-width="3"/>
-<rect x="96" y="102" width="44" height="36" rx="5" fill="#D7F3FF" stroke-width="3"/>
-<path d="M150 102 L150 146" fill="none" stroke-width="4"/>
-<circle cx="70" cy="174" r="18" fill="#37474F"/><circle cx="188" cy="174" r="18" fill="#37474F"/>
+<g stroke="#006064" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+<!-- 方正高顶车身 -->
+<path d="M26 96 L150 96 Q168 96 176 114 L196 150 L196 176 Q196 184 188 184 L34 184 Q26 184 26 176 Z" fill="#FAFAFA"/>
+<!-- 前挡风 -->
+<path d="M150 104 L166 104 Q176 104 182 118 L190 140 L150 140 Z" fill="#D7F3FF" stroke-width="3"/>
+<!-- 侧窗（两扇） -->
+<rect x="44" y="104" width="46" height="38" rx="5" fill="#D7F3FF" stroke-width="3"/>
+<rect x="98" y="104" width="46" height="38" rx="5" fill="#D7F3FF" stroke-width="3"/>
+<!-- 侧滑门缝+把手 -->
+<path d="M94 100 L94 180" fill="none" stroke="#90A4AE" stroke-width="2.5"/>
+<rect x="85" y="150" width="6" height="12" rx="2" fill="#90A4AE" stroke="none"/>
+<!-- 车轮 -->
+<circle cx="70" cy="184" r="18" fill="#37474F"/>
+<circle cx="70" cy="184" r="8" fill="#CFD8DC" stroke-width="2.5"/>
+<circle cx="166" cy="184" r="18" fill="#37474F"/>
+<circle cx="166" cy="184" r="8" fill="#CFD8DC" stroke-width="2.5"/>
 </g>
 </svg>
