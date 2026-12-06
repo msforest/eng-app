@@ -4,6 +4,7 @@ import Home from './components/Home';
 import Quiz from './components/Quiz';
 import Result from './components/Result';
 import { unlock } from './lib/audio';
+import { cleanupUpdateApks } from './lib/updater';
 
 type View =
   | { name: 'home' }
@@ -14,6 +15,11 @@ export default function App() {
   const [view, setView] = useState<View>({ name: 'home' });
   // 用于强制重挂载 Home 以刷新关卡进度（对应小程序 onShow）
   const [homeKey, setHomeKey] = useState(0);
+
+  // 更新完成（或被取消）后 App 会重启，启动时删除缓存目录里的 APK 安装包
+  useEffect(() => {
+    void cleanupUpdateApks();
+  }, []);
 
   // Android WebView 自动播放限制：任意首次触摸解锁音频播放权限
   useEffect(() => {

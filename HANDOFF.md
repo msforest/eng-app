@@ -9,9 +9,9 @@
 - **工程目录**：`C:\Users\86157\WorkBuddy\2026-12-01-22-01-49\word-quest-android`
 - **技术栈**：Tauri v2 + React + TypeScript + Vite；Android 云端构建（本机不需要 Android SDK/JDK/Rust）。
 - **GitHub 仓库**：https://github.com/msforest/eng-app （remote 名 `origin`，分支 `main`）
-- **当前版本**：v0.1.6（发布于 2026-12-06）
-- **最新 Release**：https://github.com/msforest/eng-app/releases/tag/v0.1.6 → 附件 `wordquest-arm64.apk`（已签名，仅 arm64-v8a）
-- **历史版本**：v0.1.0 ~ v0.1.5 全部保留可回滚。
+- **当前版本**：v0.1.7（发布于 2026-12-06）
+- **最新 Release**：https://github.com/msforest/eng-app/releases/tag/v0.1.7 → 附件 `wordquest-arm64.apk`（已签名，仅 arm64-v8a）
+- **历史版本**：v0.1.0 ~ v0.1.6 全部保留可回滚。
 
 ## 二、当前功能状态（v0.1.6）
 
@@ -22,7 +22,7 @@
 - Android 物理返回键：非首页接管（`onBackButtonPress`），首页交还系统。
 - 刘海屏：`viewport-fit=cover` + `--top-guard: max(env(safe-area-inset-top), 32px)` 兜底（Android WebView 的 env() 可能恒为 0）。
 - 桌面图标：蓝底白 A + 金星星，主体占画布 80%、四周留白（`scripts/generate-app-icon.mjs` 的 `INNER_RATIO=0.8`）。
-- 应用内更新按钮：检查 GitHub Release → 国内加速镜像下载 APK → 拉起系统安装器（不能静默安装，Android 限制）。
+- 应用内更新按钮：检查 GitHub Release → 国内加速镜像下载 APK → 拉起系统安装器（不能静默安装，Android 限制）；更新完成（或取消/失败）后下次启动自动删除 cacheDir 里的 `update-*.apk`（Rust 命令 `cleanup_update_apks`，`src/App.tsx` 挂载时调用）。
 
 ## 三、常用命令
 
@@ -79,7 +79,7 @@ node scripts/push-via-api.mjs "commit message" [branch]  # git push 502 时的�
 - iOS 版（需 macOS runner + Apple 开发者账号）。
 - 正式签名密钥 + 上架 Google Play。
 - 词库内容继续扩充（改小程序 wq-words.js 后用 sync-words.mjs 同步）。
-- 应用内更新的灰度/强制更新策略；更新失败的本地残留 APK 清理。
+- 应用内更新的灰度/强制更新策略。
 
 ## 七、新会话如何快速接手
 

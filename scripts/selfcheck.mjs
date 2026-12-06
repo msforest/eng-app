@@ -131,6 +131,15 @@ for (const needle of ['releases/latest', 'appCacheDir', 'canInstall', 'requestIn
 if (!readFileSync(join(ROOT, 'src/components/Home.tsx'), 'utf8').includes('UpdateCard')) bad('首页未挂更新按钮');
 ok('应用内更新链路齐全');
 
+// 11. 更新完成后清理 APK 安装包：Rust 命令 + 前端启动时调用
+if (!libRs.includes('#[tauri::command]') || !libRs.includes('cleanup_update_apks')) bad('lib.rs 缺少 cleanup_update_apks 命令');
+if (!libRs.includes('generate_handler![cleanup_update_apks]')) bad('lib.rs 未注册 cleanup 命令的 invoke handler');
+if (!libRs.includes('app_cache_dir()')) bad('cleanup 命令未限定在 cacheDir');
+if (!updaterSrc.includes("invoke('cleanup_update_apks')")) bad('updater.ts 未调用 cleanup 命令');
+const appSrc2 = readFileSync(join(ROOT, 'src/App.tsx'), 'utf8');
+if (!appSrc2.includes('cleanupUpdateApks()')) bad('App 启动时未清理残留 APK');
+ok('更新后 APK 自动清理链路齐全');
+
 console.log('\n=== 自检结果 ===');
 pass.forEach((m) => console.log(`  [OK]   ${m}`));
 fail.forEach((m) => console.log(`  [FAIL] ${m}`));

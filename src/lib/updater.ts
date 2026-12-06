@@ -5,11 +5,13 @@
  * 3. 下载到 appCacheDir（FileProvider 可分享目录）
  * 4. 检查/申请「安装未知应用」权限
  * 5. 用 android-installer 插件拉起系统安装器
+ * 6. 下次启动清理缓存目录里的 APK 安装包（见 cleanupUpdateApks）
  *
  * 注意：Android 不允许静默安装，最后一步必然弹出系统确认框。
  * install() resolve 只代表安装器已拉起；安装是否成功要在下次启动用 getVersion() 确认。
  */
 import { getVersion } from '@tauri-apps/api/app';
+import { invoke } from '@tauri-apps/api/core';
 import { appCacheDir, join } from '@tauri-apps/api/path';
 import { download } from '@tauri-apps/plugin-upload';
 import {
@@ -141,6 +143,20 @@ async function downloadApk(
   throw lastError instanceof Error ? lastError : new Error('所有下载源均失败');
 }
 
+/**
+ * 删除更新下载留在 cacheDir 的 APK 安装包（只删 update-*.apk）。
+ * 在 App 启动时调用：Android 更新成功后会重启进程，此时安装包已完成使命；
+ * 若用户取消安装或安装失败，也一并清掉，避免长期占用存储。
+ * 桌面浏览器预览 / 清理失败时静默忽略，不影响启动。
+ */
+export async function cleanupUpdateApks(): Promise<void> {
+  try {
+    await invoke('cleanup_update_apks');
+  } catch {
+    // 非 Tauri 环境或清理失败：忽略
+  }
+}
+
 /** 检查并安装更新；全流程通过回调把状态推给 UI */
 export async function checkAndUpdate(cb: ProgressCb): Promise<void> {
   try {
@@ -158,6 +174,8 @@ export async function checkAndUpdate(cb: ProgressCb): Promise<void> {
         version: current,
         progress: 100,
       });
+      // 已是最新版说明上次安装成功或被取消，顺手清掉残留安装包
+      await cleanupUpdateApks();
       return;
     }
 

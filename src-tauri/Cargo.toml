@@ -1,6 +1,6 @@
 [package]
 name = "word-quest-android"
-version = "0.1.6"
+version = "0.1.7"
 description = "英语单词闯关 - Tauri v2 Android App"
 authors = ["WorkBuddy"]
 edition = "2021"

@@ -51,7 +51,7 @@ export default function UpdateCard() {
       )}
 
       <div className="update-hint">
-        更新包来自 GitHub Releases，已启用国内加速；安装时系统会要求确认，「安装未知应用」权限仅需授权一次。
+        更新包来自 GitHub Releases，已启用国内加速；安装时系统会要求确认，「安装未知应用」权限仅需授权一次。安装完成后重启应用会自动删除安装包。
       </div>
     </div>
   );
